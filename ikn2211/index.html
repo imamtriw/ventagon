@@ -517,6 +517,10 @@ main:has(#s-bab.on) #catat>*,main:has(#s-ujian.on) #catat>*{max-width:var(--kol)
 body.sempit .pnl,body.sempit .pnl *{visibility:hidden!important;pointer-events:none!important}
 #laut,.kini3{pointer-events:none}.buka1>.wrap{position:relative;z-index:1}
 @media(min-width:1100px){.buka1{max-width:min(var(--kol),calc(100% - 64px));margin-inline:auto}}
+/* spanduk OctoQuiz: latar digelapkan, paling pekat di belakang tulisan */
+#s-octo .laut{background:#021a24}#s-octo .laut>img{opacity:.62}#s-octo .laut::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#021a24f2 0,#021a24cc 34%,#021a2466 58%,#021a2414 100%)}#s-octo .laut .wrap{z-index:1}#s-octo .wm{filter:brightness(1.15) drop-shadow(0 2px 10px #000c)}
+@media(min-width:1100px){#s-octo .laut{max-width:min(var(--kol),calc(100% - 64px));margin-inline:auto}}
+@media(max-width:760px){#s-octo .laut::after{background:linear-gradient(90deg,#021a24e6 0,#021a24b8 60%,#021a2440 100%)}}
 
 /* ===== Sidebar: rel ikon laut dalam dan panel terang ===== */
 :root{--rl:72px;--pn:270px;--sisi:342px;--lnc:cubic-bezier(.3,1.25,.4,1)}
