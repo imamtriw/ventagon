@@ -498,7 +498,7 @@ header .wrap::before{background:#f3f7f7eb;border:0}h1 a{opacity:0;transition:opa
 .skg h3+ol,.card h3+.sop{margin-top:12px}
 
 /* satu lebar untuk seluruh isi bab, dari panel judul sampai tombol bab berikutnya */
-:root{--kol:clamp(780px,85vw,1296px)}#isibab>*,#isiuji>*,#isibab>.pita,#isiuji>.mkp,#isibab>#ptk,#isibab>#plt{max-width:var(--kol)}#isibab>.msl+.kecil{max-width:var(--kol)}
+:root{--kol:clamp(760px,80vw,1200px)}#isibab>*,#isiuji>*,#isibab>.pita,#isiuji>.mkp,#isibab>#ptk,#isibab>#plt{max-width:var(--kol)}#isibab>.msl+.kecil{max-width:var(--kol)}
 main:has(#s-bab.on) #catat>*,main:has(#s-ujian.on) #catat>*{max-width:var(--kol);margin-inline:auto}#s-bab #isibab>#ptk{max-width:var(--kol)}main:has(#s-bab.on) #lanjut,main:has(#s-ujian.on) #lanjut{max-width:none;grid-template-columns:repeat(2,minmax(0,calc(var(--kol)/2 - 6px)));justify-content:center}
 @media(min-width:761px){#isibab .mkp.pita{grid-template-columns:minmax(0,1fr) 250px;padding:36px 34px 38px 38px}.pita.mkp h2{font-size:clamp(30px,3.2vw,42px);line-height:1.1}.pita.mkp .lead{font-size:17px}.pgm img{width:auto;height:auto;max-width:46%;max-height:96px;object-fit:contain}.pgm img:nth-child(1){width:auto;max-width:76%;max-height:170px;right:0;top:0}.pgm img:nth-child(2){left:0;bottom:0}.pgm img:nth-child(3){width:auto;max-width:44%;right:4%;bottom:-8px}}
 /* referensi */
@@ -510,12 +510,13 @@ main:has(#s-bab.on) #catat>*,main:has(#s-ujian.on) #catat>*{max-width:var(--kol)
 .acl details>div{padding-bottom:12px}.acl a,.acl a:hover{display:block;padding:11px 0;border-top:1px solid #edf3f5;color:var(--ink);text-decoration:none;line-height:1.4}.acl a b{display:block;font-size:16px;font-weight:600}.acl a:hover b{color:var(--acc)}.acl a span{color:var(--mut);font-size:15px}
 @media(max-width:760px){.acu{grid-template-columns:104px minmax(0,1fr);gap:0 18px;padding:18px;align-items:start}.acu>.acs{grid-row:1}.act h3{font-size:20px}.act>p{font-size:15px}.acu .row{grid-column:1/-1}.acu .row button{flex:1;padding-inline:12px;white-space:nowrap}.acb{grid-template-columns:1fr 1fr;gap:10px}.acb button,.acb button:hover:not(:disabled){grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 12px;font-size:15px}.acb img{width:36px;height:36px}.acl{padding:2px 16px}}
 @media(max-width:420px){.pda .vdg,.pda .pcb{padding-inline:12px 14px;gap:7px;font-size:15px}}
-/* halaman mengikuti lebar layar, berhenti di 1360 px supaya baris tetap enak dibaca */
-.wrap{max-width:1360px}@media(min-width:1100px){#isibab,#isiuji{font-size:clamp(17px,1.24vw,20px);line-height:1.75}.msk h3{font-size:clamp(26px,2vw,32px)}#isibab .kv{font-size:clamp(16px,1.15vw,18px)}#isibab .mkp.pita{grid-template-columns:minmax(0,1fr) clamp(250px,30%,380px)}.pita.mkp .lead{font-size:clamp(17px,1.3vw,20px)}.pgm img:nth-child(1){max-height:clamp(170px,15vw,230px)}.pgm img{max-height:clamp(96px,9vw,140px)}}
+/* halaman mengikuti lebar layar, berhenti di 1200 px supaya baris tetap enak dibaca */
+.wrap{max-width:calc(var(--kol) + 64px)}@media(min-width:1100px){#isibab,#isiuji{font-size:clamp(17px,1.24vw,20px);line-height:1.75}.msk h3{font-size:clamp(26px,2vw,32px)}#isibab .kv{font-size:clamp(16px,1.15vw,18px)}#isibab .mkp.pita{grid-template-columns:minmax(0,1fr) clamp(250px,30%,380px)}.pita.mkp .lead{font-size:clamp(17px,1.3vw,20px)}.pgm img:nth-child(1){max-height:clamp(170px,15vw,230px)}.pgm img{max-height:clamp(96px,9vw,140px)}}
 /* bagian menu samping yang tidak terlihat tidak boleh menutupi tombol halaman */
 #sisi{pointer-events:none}#sisi>*{pointer-events:auto}
-body.sempit:not(.intip) .pnl,body.sempit:not(.intip) .pnl *{visibility:hidden!important;pointer-events:none!important}
+body.sempit .pnl,body.sempit .pnl *{visibility:hidden!important;pointer-events:none!important}
 #laut,.kini3{pointer-events:none}.buka1>.wrap{position:relative;z-index:1}
+@media(min-width:1100px){.buka1{max-width:min(var(--kol),calc(100% - 64px));margin-inline:auto}}
 
 /* ===== Sidebar: rel ikon laut dalam dan panel terang ===== */
 :root{--rl:72px;--pn:270px;--sisi:342px;--lnc:cubic-bezier(.3,1.25,.4,1)}
@@ -568,7 +569,7 @@ body.sempit:not(.intip) .pnl,body.sempit:not(.intip) .pnl *{visibility:hidden!im
 #itp{position:fixed;z-index:45;width:250px;padding:0 0 14px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -18px #04252d80;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;transform:translateX(-10px) scale(.97);transform-origin:0 50%;transition:opacity .2s,transform .35s var(--lnc),visibility .2s}#itp.on{visibility:visible;opacity:1;transform:none}#itp>:not(.itg){margin:0 16px}#itp b{display:block;font:700 18px/1.2 Arimo,sans-serif}#itp p{margin-block:5px 6px;font-size:14px;line-height:1.4;color:var(--mut)}#itp small{font-size:13px;color:var(--acc);font-weight:600}
 .itg{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:104px;padding:12px;margin-bottom:12px;background:radial-gradient(90% 130% at 80% 0,#1b8791 0,#0000 70%),linear-gradient(120deg,var(--l1),var(--l2))}.itg img{width:100%;height:76px;object-fit:contain}
 @media(min-width:1100px){#menu,.cari{display:none}#sisi{inset:12px auto 12px 12px}.pnl{border-radius:0 22px 22px 0;margin-left:-22px;padding-left:22px;box-sizing:content-box;box-shadow:var(--lembut);transition:transform .42s cubic-bezier(.2,.85,.3,1),opacity .25s,visibility .42s}
-body:not(.dirak){padding-left:calc(var(--sisi) + 12px);transition:padding-left .34s cubic-bezier(.2,.85,.3,1)}body.sempit{--sisi:72px}.sempit .pnl{transform:translateX(-46px);opacity:0;visibility:hidden}.sempit.intip .pnl{transform:none;opacity:1;visibility:visible;box-shadow:0 30px 70px -20px #04252d73}.sempit #stt svg{scale:-1 1}
+body:not(.dirak){padding-left:calc(var(--sisi) + 12px);transition:padding-left .34s cubic-bezier(.2,.85,.3,1)}body.sempit{--sisi:72px}.sempit .pnl{transform:translateX(-46px);opacity:0;visibility:hidden}.sempit #stt svg{scale:-1 1}
 body:not(.dirak) #baca{left:calc(50% + var(--sisi)/2);width:min(860px,calc(100vw - var(--sisi) - 60px))}}
 @media(max-width:1099px){#sisi{inset:0 auto 0 0;max-width:94vw;transform:translateX(-104%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.85,.3,1),visibility .4s}.rel{border-radius:0;--rl:68px}.pnl{width:min(290px,calc(94vw - 68px));border-radius:0 22px 22px 0}.laci #sisi{transform:none;visibility:visible}.laci #tirai{display:block}.laci{overflow:hidden}.ic1{display:none!important}.ic2{display:grid!important}#sisi .sb{min-height:44px}#sisi .ssub a{padding-block:7px}#sisi .ssub a::before{top:13px}}
 @media(max-height:700px){.rel button,.rel button:hover:not(:disabled),.rel>button,.rel>button:hover:not(:disabled){height:48px}.rlg{height:48px;transform:translateY(calc(var(--i,0)*52px))}#sisi .slg{margin-bottom:4px}}
@@ -5350,20 +5351,19 @@ const Rel = (() => {
 
   function pasang() {
     const el = $('#sisi'), b = $('#menu'), tutup = () => { document.body.classList.remove('laci'); b.setAttribute('aria-expanded', 'false'); label(); };
-    const ringkas = on => { document.body.classList.toggle('sempit', on); document.body.classList.remove('intip'); simpan('sempit', on); label(); setTimeout(() => { dispatchEvent(new Event('resize')); posisi(); }, 340); };
+    const ringkas = on => { document.body.classList.toggle('sempit', on); simpan('sempit', on); label(); setTimeout(() => { dispatchEvent(new Event('resize')); posisi(); }, 340); };
     const label = () => { const s = document.body.classList.contains('sempit'), t = lebar.matches ? (s ? 'Buka' : 'Ciutkan') : 'Tutup'; $('#stt').setAttribute('aria-label', lebar.matches ? t + ' sidebar' : 'Tutup daftar isi'); $('#stt span').textContent = t; };
     document.body.classList.toggle('sempit', ada('sempit', innerWidth < 1240)); label(); lebar.addEventListener('change', () => { tutup(); label(); });
     b.onclick = () => { const on = document.body.classList.toggle('laci'); b.setAttribute('aria-expanded', on); if (on) { $('.rlm [aria-pressed=true]').focus({ preventScroll: true }); setTimeout(posisi, 60); } };
     $('#stt').onclick = () => { if (lebar.matches) ringkas(!document.body.classList.contains('sempit')); else { tutup(); b.focus({ preventScroll: true }); } };
     $('#tirai').onclick = tutup; document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && document.body.classList.contains('laci')) { tutup(); b.focus(); } else if (e.key === 'Escape') document.body.classList.remove('intip');
+      if (e.key === 'Escape' && document.body.classList.contains('laci')) { tutup(); b.focus(); }
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !document.querySelector('dialog[open]') && !document.body.classList.contains('dirak')) { e.preventDefault(); cari(); }
     });
-    el.addEventListener('click', e => { if (e.target.closest('a,.hsl button,.fbk')) { tutup(); document.body.classList.remove('intip'); itp(); } });
-    // Rel: klik mengganti panel. Saat ringkas, arahkan kursor untuk mengintip panelnya.
-    $$('[data-mode]', el).forEach(x => { x.onclick = () => { ganti(x.dataset.mode); bersih(); if (lebar.matches && document.body.classList.contains('sempit')) document.body.classList.add('intip'); }; x.onpointerenter = e => { if (e.pointerType === 'mouse' && lebar.matches && document.body.classList.contains('sempit')) { clearTimeout(tunda); tunda = setTimeout(() => { ganti(x.dataset.mode); document.body.classList.add('intip'); }, 130); } }; });
-    el.onpointerleave = () => { clearTimeout(tunda); itp(); tunda = setTimeout(() => { if (!el.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') document.body.classList.remove('intip'); }, 320); }; el.onpointerenter = () => clearTimeout(tunda);
-    document.addEventListener('pointerdown', e => { if (!e.target.closest('#sisi')) document.body.classList.remove('intip'); });
+    el.addEventListener('click', e => { if (e.target.closest('a,.hsl button,.fbk')) { tutup(); itp(); } });
+    // Rel: klik membuka panel dan halaman ikut bergeser. Klik lagi tombol yang sama untuk menutupnya.
+    $$('[data-mode]', el).forEach(x => x.onclick = () => { const s = document.body.classList.contains('sempit'), sama = x.getAttribute('aria-pressed') === 'true'; ganti(x.dataset.mode); bersih(); if (lebar.matches) { if (s) ringkas(false); else if (sama) ringkas(true); } });
+    el.onpointerleave = () => itp(); bukaPanel = () => { if (document.body.classList.contains('sempit')) ringkas(false); };
     $('[data-cr]', el).onclick = cari; $('#smd').onclick = e => { const x = e.target.closest('button'); if (x) pilih(+x.dataset.m); };
     // Pencarian langsung di panel.
     const q = $('#cp'), h = $('.hsl'); q.oninput = () => { const t = q.value.trim(); h.hidden = !t; el.classList.toggle('mencari', !!t); if (!t) return; const R = Gaya.telusur(t); h.innerHTML = R.length ? R.map(a => `<button data-h="${a[2]}">${a[3] || Ikon.svg('peta') || ''}<span><b>${a[0]}</b><small>${a[1]}</small></span></button>`).join('') : '<p>Tidak ada yang cocok. Coba kata lain.</p>'; $$('button', h).forEach((x, i) => x.onclick = () => { Gaya.keHasil(R[i]); bersih(); }); };
@@ -5374,9 +5374,10 @@ const Rel = (() => {
     const A = Baca.audio, st = () => { const m = !A.paused && !!Baca.bab; $('#rdg').classList.toggle('bunyi', m); $('#rdg span').textContent = m ? 'Jeda' : 'Dengar'; }; ['play', 'pause', 'ended', 'emptied'].forEach(e => A.addEventListener(e, () => setTimeout(st, 0)));
     // Kartu intip untuk bab yang belum dibuka.
     $$('.sb', el).forEach(a => { const n = +a.parentNode.dataset.b; a.onpointerenter = e => { clearTimeout(a.t); if (e.pointerType === 'mouse' && lebar.matches && n !== kini) a.t = setTimeout(() => itp(n, a), 380); }; a.onpointerleave = () => { clearTimeout(a.t); itp(); }; });
-    new ResizeObserver(posisi).observe($('#p-belajar')); addEventListener('pagehide', () => clearTimeout(tunda));
+    new ResizeObserver(posisi).observe($('#p-belajar'));
   }
-  function cari() { if (lebar.matches) { if (document.body.classList.contains('sempit')) document.body.classList.add('intip'); } else { document.body.classList.add('laci'); $('#menu').setAttribute('aria-expanded', 'true'); } setTimeout(() => $('#cp').focus({ preventScroll: true }), 40); }
+  let bukaPanel = () => {};
+  function cari() { if (lebar.matches) { bukaPanel(); } else { document.body.classList.add('laci'); $('#menu').setAttribute('aria-expanded', 'true'); } setTimeout(() => $('#cp').focus({ preventScroll: true }), 40); }
   function bersih() { const q = $('#cp'); if (q.value) { q.value = ''; q.oninput(); } }
 
   let kartu; function itp(n, a) {
