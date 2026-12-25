@@ -3300,7 +3300,6 @@ const Rak3D = (() => {
     const kab = document.createElement('canvas'), kac = document.createElement('canvas'); kab.width = kac.width = W; kab.height = kac.height = Y; const m = kab.getContext('2d'), o = kac.getContext('2d');
     POLA[MILIK[b.kode] || 'gelombang']((d, s, isi) => [[m, 'rgba(226,255,190,' + (.34 + s * .6) + ')'], [o, 'rgba(0,58,255,' + (.6 + s * .4) + ')']].forEach(([k, warna]) => { k.beginPath(); d(k); k.lineWidth = 2.2; k.strokeStyle = k.fillStyle = warna; if (isi) k.fill(); else k.stroke(); }), W, Y, b.kode === 'IKN2305' ? 1.5 : 1);
     [m, o].forEach(k => { k.globalCompositeOperation = 'destination-in'; const q = k.createLinearGradient(0, Y * .4, 0, Y * .66); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(1, '#000'); k.fillStyle = q; k.fillRect(0, 0, W, Y); }); x.drawImage(kab, 0, 0); y.drawImage(kac, 0, 0);
-    if (b.hero) { g = x.createRadialGradient(W * .56, Y * .78, 20, W * .56, Y * .78, W * .42); g.addColorStop(0, 'rgba(3,42,52,.8)'); g.addColorStop(1, 'rgba(3,42,52,0)'); x.fillStyle = g; x.fillRect(0, 0, W, Y); }
     // merek, judul, dan kode
     const logo = await gambar(b.logo); if (logo) x.drawImage(logo, 72, 58, 72, 72); Merek.kanvas(x, 156, 108, 41); Merek.kanvas(y, 156, 108, 41, 'rgb(0,60,150)');
     x.font = '700 28px Arimo'; x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(b.kode, W - 56, 106); x.textAlign = 'left';
@@ -3331,23 +3330,20 @@ const Rak3D = (() => {
     const pg = new THREE.CylinderGeometry(T / 2 + .004, T / 2 + .004, H, 20, 1, true, Math.PI, Math.PI), pu = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ map: t.punggung, roughness: .42, metalness: .12, side: THREE.DoubleSide })); pu.scale.x = .42; badan.add(pu);
     const kr = new THREE.MeshStandardMaterial({ map: serat(), roughness: .95 }), blok = new THREE.Mesh(new THREE.BoxGeometry(L - .045, H - .055, T - PAPAN * 2 - .006), [kr, kr, kr, kr, new THREE.MeshStandardMaterial({ color: '#fbf8ee', roughness: .95 }), dalam]); blok.position.x = (L - .045) / 2; badan.add(blok);
     const pita = new THREE.Mesh(new THREE.PlaneGeometry(.045, .13), new THREE.MeshStandardMaterial({ color: '#b9ea55', roughness: .5, side: THREE.DoubleSide })); pita.position.set(L * .72, -H / 2 - .02, .01); badan.add(pita);
-    if (b.hero) { const i = await gambar(b.hero); if (i) { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const h = .86, hw = h * c.width / c.height, m = new THREE.Mesh(new THREE.PlaneGeometry(hw, h), new THREE.MeshBasicMaterial({ map: tx, color: new THREE.Color(1.120, 1.120, 1.120), transparent: true, toneMapped: false, depthWrite: false })); m.position.set(L * .56, -.27, .045); m.renderOrder = 2; depan.add(m); G.userData.hero = m; G.userData.jurus = jurus(depan, b.hero, c, hw, h, m.position); } }
+    if (b.hero) { const i = await gambar(b.hero); if (i) { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const h = .8, hw = h * c.width / c.height, m = new THREE.Mesh(new THREE.PlaneGeometry(hw, h), new THREE.MeshBasicMaterial({ map: tx, color: new THREE.Color(1.120, 1.120, 1.120), transparent: true, toneMapped: false, depthWrite: false })); m.position.set(L * .56, -.29, .045); m.renderOrder = 2; depan.add(m); G.userData.hero = m; G.userData.jurus = jurus(depan, m.position); } }
     const cat = [muka, tepi, polos, kr, pu.material].map(m => [m, m.color.clone(), m.envMapIntensity]); G.userData.redup = v => cat.forEach(([m, c, e]) => { m.color.copy(c).multiplyScalar(v); m.envMapIntensity = e * v; });
     Object.assign(G.userData, { b, depan, badan, kilau, blok }); return G;
   }
 
-  // Jurus hero di sampul: semuanya di BELAKANG hero (cahaya warna jurusnya mengikuti siluet dan berdenyut), supaya warna hero tetap bersih dan tajam.
-  function siluet(c, warna) {
-    const n = 40, k = document.createElement('canvas'), o = document.createElement('canvas'), rasio = c.height / c.width; k.width = n; k.height = Math.round(n * rasio); o.width = 320; o.height = Math.round(320 * rasio);
-    const x = k.getContext('2d'), y = o.getContext('2d'); x.imageSmoothingQuality = y.imageSmoothingQuality = 'high'; x.drawImage(c, n * .1, k.height * .1, n * .8, k.height * .8);
-    for (let i = 0; i < 4; i++) { y.globalAlpha = .5; const g = i * 2.500; y.drawImage(k, -g, -g, o.width + g * 2, o.height + g * 2); } y.globalAlpha = 1; y.globalCompositeOperation = 'source-in'; y.fillStyle = warna; y.fillRect(0, 0, o.width, o.height);
-    const t = new THREE.CanvasTexture(o); t.colorSpace = THREE.SRGBColorSpace; return t;
-  }
-  function jurus(induk, berkas, c, w, h, p) {
-    const id = (Object.keys(Hero.HERO).find(k => Lab.berkas(`hero/${k}.webp`) === berkas)), E = Hero.efek(id);
-    const au = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.250, h * 1.250), new THREE.MeshBasicMaterial({ map: siluet(c, E.warna), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, toneMapped: false, depthWrite: false })); au.position.set(p.x, p.y, .032); au.renderOrder = 1; induk.add(au);
-    // d: detik sejak denyut terakhir, k: kekuatan (0 saat buku tidak di depan)
-    return (t, d, k) => { au.visible = k > .02; au.material.opacity = k * (.5 + .1 * Math.sin(t * 1.700) + Math.exp(-d * 1.800) * .45); };
+  // Cahaya di belakang hero: satu lingkar terang yang bernapas pelan dan butir cahaya halus yang naik. Tidak ada bayangan atau siluet, supaya hero tetap bersih.
+  let bulat = null; function titik() { if (bulat) return bulat; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128); [[0, 1], [.25, .62], [.5, .26], [.75, .07], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(255,255,255,${a})`)); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return bulat = new THREE.CanvasTexture(c); }
+  function jurus(induk, p) {
+    const bahan = { map: titik(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, toneMapped: false, depthWrite: false };
+    const au = new THREE.Mesh(new THREE.PlaneGeometry(.84, .98), new THREE.MeshBasicMaterial({ ...bahan, color: '#a9f5d8' })); au.position.set(p.x, p.y + .03, .03); au.renderOrder = 1; induk.add(au);
+    const n = 18, r = acak(23), B = Array.from({ length: n }, () => [(r() - .5) * .74, r(), .05 + r() * .05, r() * 6]), g = new THREE.BufferGeometry(), a = new Float32Array(n * 3), w = new Float32Array(n * 3); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('color', new THREE.BufferAttribute(w, 3));
+    const bt = new THREE.Points(g, new THREE.PointsMaterial({ ...bahan, size: .03, vertexColors: true })); bt.frustumCulled = false; bt.renderOrder = 1; induk.add(bt);
+    // k: kekuatan (0 saat buku tidak di depan)
+    return (t, k) => { au.visible = bt.visible = k > .02; if (!au.visible) return; au.material.opacity = k * (.3 + .05 * Math.sin(t * .9)); bt.material.opacity = k; B.forEach(([x, y, v, f], i) => { const u = (y + t * v) % 1, c = Math.sin(u * Math.PI) * .85; a[i * 3] = p.x + x + Math.sin(t * .5 + f) * .018; a[i * 3 + 1] = p.y - .42 + u * .84; a[i * 3 + 2] = .036; w[i * 3] = c * .85; w[i * 3 + 1] = c; w[i * 3 + 2] = c * .72; }); g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true; };
   }
 
   // Halaman tercetak: pita warna laut, garis teks, dan kristal, supaya tidak putih polos saat kamera mendekat.
@@ -3382,7 +3378,7 @@ const Rak3D = (() => {
         const geser = Math.sin(Math.min(1, a) * Math.PI) * .1; g.position.set(d * (sempit ? 1.080 : 1.200), Math.sin(t * 1.100) * .016 * fokus * (diam ? 0 : 1) + dk * fokus * .04, -pinggir * .9 - Math.max(0, a - 1) * .7 - geser + dk * fokus * .16);
         g.rotation.set(fokus * (.035 - ay * .24), .4 - d * .13 + fokus * (ax * .5 + (diam ? 0 : Math.sin(t * .55) * .07) - dk * .14), 0); g.userData.redup?.(1 - pinggir * .58);
         const u = g.userData; u.kilau.value = i === kini ? -.4 + ((sorot % 4.200) / 1.500) * 2 : -1; if (dk > .02 && i === kini && !u.dulu) { sorot = 0; } u.dulu = dk > .02;
-        u.depan.rotation.y = i === kini && !mbuka ? -dk * .13 : u.depan.rotation.y * (mbuka && i === mbuka.i ? 1 : Math.max(0, 1 - dt * 8)); if (u.hero) { u.hero.position.z = .045 + dk * .07 + (diam ? 0 : Math.sin(t * 1.600) * .008); u.hero.position.x = L * .56 - ax * .03; u.jurus?.(t, sorot % 4.200, diam ? 0 : Math.max(0, fokus * 1.4 - .4) * (mbuka ? 1 - halus(.1, .5, mbuka.t) : 1)); } });
+        u.depan.rotation.y = i === kini && !mbuka ? -dk * .13 : u.depan.rotation.y * (mbuka && i === mbuka.i ? 1 : Math.max(0, 1 - dt * 8)); if (u.hero) { u.hero.position.z = .045 + dk * .07 + (diam ? 0 : Math.sin(t * 1.600) * .008); u.hero.position.x = L * .56 - ax * .03; u.jurus?.(t, diam ? 0 : Math.max(0, fokus * 1.4 - .4) * (mbuka ? 1 - halus(.1, .5, mbuka.t) : 1)); } });
       if (mbuka) membuka(dt); R.render(S, K);
     }
     function putar(t) { if (!jalan) return; const n = t / 1000, dt = l ? Math.min(mbuka ? .3 : .05, n - l) : .016; l = n; if (!henti && !tahan && !seret && !mbuka) { sisa -= dt; if (sisa <= 0) pilih(kini + 1); } P.maju?.(henti ? 0 : 1 - Math.max(0, sisa) / (kini === 0 ? 9 : 5)); gambarkan(dt); requestAnimationFrame(putar); }
@@ -5597,7 +5593,7 @@ const Guru = (() => {
   const wajah = id => Lab.berkas(`guru/w-${id}.webp`), badan = id => Lab.berkas(`guru/${id}.webp`);
   const mainkan = (f, b) => { Hero.diam(); const sama = !au.paused && au.dataset.f === f; au.pause(); $$('.gsu', X).forEach(x => x.classList.remove('bunyi')); if (sama) return; Baca.jeda(); au.src = Lab.berkas(f); au.dataset.f = f; au.play().then(() => b?.classList.add('bunyi')).catch(() => {}); au.onended = () => b?.classList.remove('bunyi'); };
   // efek jurus dan suara asli hero dari OctoQuiz keluar bersama
-  const sepaket = () => { au.pause(); $$('.gsu', X).forEach(x => x.classList.remove('bunyi')); if (siap(kini)) mainkan(`suara/sapa-${kini}.mp3`, $('.gsu', X)); };
+  const sepaket = () => { au.pause(); $$('.gsu', X).forEach(x => x.classList.remove('bunyi')); if (siap(kini)) { mainkan(`suara/sapa-${kini}.mp3`, $('.gsu', X)); Baca.disapa(kini); } };
   const G = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, SU = G('<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>');
   const kepala = () => `<div class="gkp"><h2>Pilih gurumu</h2><button class="gtu" data-t aria-label="Tutup">${G('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`;
   let kisah = false; // panel kanan: profil atau kisah, bergantian di tempat yang sama supaya tidak perlu menggulir
@@ -5670,7 +5666,9 @@ const Baca = (() => {
   function henti() { hening(); A.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   function tutup() { henti(); if (B) B.hidden = true; document.body.classList.remove('membaca'); blok.forEach(e => e.classList.remove('dibaca')); kini = -1; bab = 0; lukis(); }
   // Saat buku dibuka, guru yang dipilih menyapa dan mengajak belajar.
-  function halo() { if (ada('sapa', '1') === '0') return; henti(); Hero.diam(); if (B) B.hidden = true; document.body.classList.remove('membaca'); sapa = true; bab = 0; Ucap.sapa(jenis); }
+  // Tiap guru menyapa sekali saja per kunjungan: saat fotonya ditekan, atau saat buku dibuka bila belum menyapa.
+  let tersapa = null; const disapa = id => { tersapa = id; };
+  function halo() { if (ada('sapa', '1') === '0') return; henti(); Hero.diam(); if (B) B.hidden = true; document.body.classList.remove('membaca'); sapa = true; bab = 0; if (tersapa === jenis) return; tersapa = jenis; Ucap.sapa(jenis); }
   A.ontimeupdate = () => { if (sapa || !bab) return; const w = VO[Guru.pita(jenis, bab) + bab]; if (w) { let i = 0; while (i < w.length - 1 && w[i + 1] <= A.currentTime + .05) i++; sorot(i); } lukis(); };
   A.onplay = A.onpause = A.onloadedmetadata = lukis; A.onerror = () => { if (A.getAttribute('src')) gagal(); }; A.onended = () => { if (!sapa) { const n = bab; tutup(); const b = $('#msl'); if (b && Sisi.aktif === n) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
   // Pindah bab atau halaman: bacaan berhenti bila babnya tidak lagi tampil.
@@ -5678,7 +5676,7 @@ const Baca = (() => {
   document.addEventListener('click', e => { const b = e.target.closest('.vdg'); if (b) { if (bab === Sisi.aktif && !B?.hidden) alih(); else mulai(Sisi.aktif); } });
   const jeda = () => { hening(); if (!A.paused) A.pause(); };
   if (!Guru.g(jenis) || !Guru.siap(jenis)) jenis = Guru.SIAP[0];
-  return { berkas, mulai, guru, ada, jeda, halo, pilihan, narator, hening, get suara() { return N; }, tutup, pindah, daftar, PILIH, get jenis() { return jenis; }, get audio() { return A; }, get kini() { return kini; }, get bab() { return bab; } };
+  return { disapa, berkas, mulai, guru, ada, jeda, halo, pilihan, narator, hening, get suara() { return N; }, tutup, pindah, daftar, PILIH, get jenis() { return jenis; }, get audio() { return A; }, get kini() { return kini; }, get bab() { return bab; } };
 })();
 
 </script>
