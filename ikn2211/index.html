@@ -498,11 +498,11 @@ header .wrap::before{background:#f3f7f7eb;border:0}h1 a{opacity:0;transition:opa
 .skg h3+ol,.card h3+.sop{margin-top:12px}
 
 /* satu lebar untuk seluruh isi bab, dari panel judul sampai tombol bab berikutnya */
-:root{--kol:840px}#isibab>*,#isiuji>*,#isibab>.pita,#isiuji>.mkp,#isibab>#ptk,#isibab>#plt{max-width:var(--kol)}#isibab>.msl+.kecil{max-width:var(--kol)}
+:root{--kol:clamp(780px,76vw,1240px)}#isibab>*,#isiuji>*,#isibab>.pita,#isiuji>.mkp,#isibab>#ptk,#isibab>#plt{max-width:var(--kol)}#isibab>.msl+.kecil{max-width:var(--kol)}
 main:has(#s-bab.on) #catat>*,main:has(#s-ujian.on) #catat>*{max-width:var(--kol);margin-inline:auto}#s-bab #isibab>#ptk{max-width:var(--kol)}main:has(#s-bab.on) #lanjut,main:has(#s-ujian.on) #lanjut{max-width:none;grid-template-columns:repeat(2,minmax(0,calc(var(--kol)/2 - 6px)));justify-content:center}
 @media(min-width:761px){#isibab .mkp.pita{grid-template-columns:minmax(0,1fr) 250px;padding:36px 34px 38px 38px}.pita.mkp h2{font-size:clamp(30px,3.2vw,42px);line-height:1.1}.pita.mkp .lead{font-size:17px}.pgm img{width:auto;height:auto;max-width:46%;max-height:96px;object-fit:contain}.pgm img:nth-child(1){width:auto;max-width:76%;max-height:170px;right:0;top:0}.pgm img:nth-child(2){left:0;bottom:0}.pgm img:nth-child(3){width:auto;max-width:44%;right:4%;bottom:-8px}}
 /* referensi */
-#rakp,#s-pustaka .bag,#s-pustaka .pita,#s-pustaka .wrap>.note{max-width:960px;margin-inline:auto}
+
 .acu{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 38px;align-items:end;padding:30px 36px;border-radius:var(--r2);background:#fff;box-shadow:var(--lembut)}.acs,.acs:hover:not(:disabled){padding:0;border:0;background:none;min-height:0;display:block;width:100%;text-align:start}.acs .jilid{width:100%;transform:none;transition:transform .5s var(--lnc)}.acs:hover .jilid{transform:translateY(-6px)}
 .act>p:first-child{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 6px}.act h3{font-size:clamp(23px,2.6vw,32px);line-height:1.15;margin:0 0 10px}.act>p{color:var(--mut);font-size:16px;max-width:52ch}.acu .row{align-self:start;margin-top:20px;gap:10px}.acu>.acs{grid-row:1/3}.acu .row button{min-height:50px;padding-inline:22px;border-radius:12px;font-weight:600;font-size:16px}
 .ach{font-size:20px;margin:34px 0 12px}.acb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.acb button,.acb button:hover:not(:disabled){display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;min-height:76px;padding:12px 16px;border:0;border-radius:16px;background:#fff;box-shadow:var(--lembut);text-align:start;font-size:16px;line-height:1.25;color:var(--ink);transition:translate .3s}.acb button:hover:not(:disabled){translate:0 -3px}.acb img{width:52px;height:48px;object-fit:contain}
@@ -510,6 +510,8 @@ main:has(#s-bab.on) #catat>*,main:has(#s-ujian.on) #catat>*{max-width:var(--kol)
 .acl details>div{padding-bottom:12px}.acl a,.acl a:hover{display:block;padding:11px 0;border-top:1px solid #edf3f5;color:var(--ink);text-decoration:none;line-height:1.4}.acl a b{display:block;font-size:16px;font-weight:600}.acl a:hover b{color:var(--acc)}.acl a span{color:var(--mut);font-size:15px}
 @media(max-width:760px){.acu{grid-template-columns:104px minmax(0,1fr);gap:0 18px;padding:18px;align-items:start}.acu>.acs{grid-row:1}.act h3{font-size:20px}.act>p{font-size:15px}.acu .row{grid-column:1/-1}.acu .row button{flex:1;padding-inline:12px;white-space:nowrap}.acb{grid-template-columns:1fr 1fr;gap:10px}.acb button,.acb button:hover:not(:disabled){grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 12px;font-size:15px}.acb img{width:36px;height:36px}.acl{padding:2px 16px}}
 @media(max-width:420px){.pda .vdg,.pda .pcb{padding-inline:12px 14px;gap:7px;font-size:15px}}
+/* halaman mengikuti lebar layar, berhenti di 1360 px supaya baris tetap enak dibaca */
+.wrap{max-width:1360px}@media(min-width:1100px){#isibab,#isiuji{font-size:clamp(17px,1.24vw,20px);line-height:1.75}.msk h3{font-size:clamp(26px,2vw,32px)}#isibab .kv{font-size:clamp(16px,1.15vw,18px)}#isibab .mkp.pita{grid-template-columns:minmax(0,1fr) clamp(250px,30%,380px)}.pita.mkp .lead{font-size:clamp(17px,1.3vw,20px)}.pgm img:nth-child(1){max-height:clamp(170px,15vw,230px)}.pgm img{max-height:clamp(96px,9vw,140px)}}
 
 /* ===== Sidebar: rel ikon laut dalam dan panel terang ===== */
 :root{--rl:72px;--pn:270px;--sisi:342px;--lnc:cubic-bezier(.3,1.25,.4,1)}
