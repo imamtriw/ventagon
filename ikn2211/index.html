@@ -512,6 +512,10 @@ main:has(#s-bab.on) #catat>*,main:has(#s-ujian.on) #catat>*{max-width:var(--kol)
 @media(max-width:420px){.pda .vdg,.pda .pcb{padding-inline:12px 14px;gap:7px;font-size:15px}}
 /* halaman mengikuti lebar layar, berhenti di 1360 px supaya baris tetap enak dibaca */
 .wrap{max-width:1360px}@media(min-width:1100px){#isibab,#isiuji{font-size:clamp(17px,1.24vw,20px);line-height:1.75}.msk h3{font-size:clamp(26px,2vw,32px)}#isibab .kv{font-size:clamp(16px,1.15vw,18px)}#isibab .mkp.pita{grid-template-columns:minmax(0,1fr) clamp(250px,30%,380px)}.pita.mkp .lead{font-size:clamp(17px,1.3vw,20px)}.pgm img:nth-child(1){max-height:clamp(170px,15vw,230px)}.pgm img{max-height:clamp(96px,9vw,140px)}}
+/* bagian menu samping yang tidak terlihat tidak boleh menutupi tombol halaman */
+#sisi{pointer-events:none}#sisi>*{pointer-events:auto}
+body.sempit:not(.intip) .pnl,body.sempit:not(.intip) .pnl *{visibility:hidden!important;pointer-events:none!important}
+#laut,.kini3{pointer-events:none}.buka1>.wrap{position:relative;z-index:1}
 
 /* ===== Sidebar: rel ikon laut dalam dan panel terang ===== */
 :root{--rl:72px;--pn:270px;--sisi:342px;--lnc:cubic-bezier(.3,1.25,.4,1)}
