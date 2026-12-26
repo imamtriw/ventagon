@@ -656,6 +656,9 @@ button.gft,button.gft:hover:not(:disabled){position:relative;border:0;width:100%
 
 /* Akhir bab: tombol selesai dan keterangan segaris dengan kolom isi. */
 #isibab>.msl{display:block;width:100%;margin-top:22px;min-height:54px}#isibab>.msl+.kecil{display:block;margin-top:12px;text-align:center}
+
+#psaya [hidden]{display:none!important}
+#psaya h3{margin-top:24px}#psaya .srt h3{margin-top:0}#psaya .akl{justify-content:flex-start;margin-top:0}
 #rehat{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px;box-sizing:border-box;border:0;color:#fff;overflow:auto;background:radial-gradient(60vmax 46vmax at 50% 38%,#b8733a4d,#fff0 70%),#000000b8;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}#rehat[open]{display:grid;place-items:center;animation:rmsk .6s ease-out}#rehat::backdrop{background:#0000}#rehat:focus{outline:none}@keyframes rmsk{from{opacity:0}}
 .rkt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;width:min(900px,100%);min-height:430px;border-radius:34px;background:linear-gradient(135deg,#ffffff24,#ffffff0d 45%,#ffffff14),#0b171bb8;box-shadow:inset 0 1px 0 #ffffff47,inset 0 0 0 1px #ffffff1a,0 50px 100px -30px #000;animation:rnak .8s cubic-bezier(.2,.9,.25,1)}@keyframes rnak{from{transform:translateY(46px) scale(.96)}}
 #rehat .rcg,#rehat .rcg:hover:not(:disabled){position:relative;display:block;padding:0;margin:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:default;width:118%;aspect-ratio:1;margin:-90px 0 -40px -12%}.rcg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -5902,7 +5905,15 @@ const Akses = (() => {
   /* ---------- Server, atau tiruannya pada mode uji ---------- */
   const kodeUji = () => { let h = 2166136261; for (const c of 'contoh' + hariIni()) h = Math.imul(h ^ c.charCodeAt(), 16777619); return Array.from({ length: 6 }, () => { h = Math.imul(h ^ h >>> 13, 1540483477); return 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[(h >>> 0) % 31]; }).join(''); };
   function tiruan(q) {
-    const C = window.CONTOH, m = C.mhs.find(x => x[0] === q.nim), d = m ? ambil('contoh-' + q.nim, { bagian: {}, selesai: [] }) : null, taruh = () => simpan('contoh-' + q.nim, d), L = C.soal.filter(x => x[1] === +q.bab);
+    const C = window.CONTOH;
+    if (q.a === 'masuk' && q.nim === C.dosen && q.kode === kodeUji()) return { ok: true, dosen: true, nama: 'Dosen', kelas: '', tgl: hariIni(), tiket: 'uji', data: {} };
+    if (q.dosen) {
+      const L = C.soal.filter(x => x[1] === +q.bab); if (q.a === 'contoh') return { ok: true, kejutan: { ...C.kejutan, nama: 'Mahasiswa Contoh', nim: C.mhs[0][0] } };
+      if (q.a === 'soal') return { ok: true, coba: 0, soal: L.map(x => ({ k: x[0], t: x[2], p: x[3], s: x[6] })) };
+      if (q.a === 'nilai') { const s = L.filter(x => q.jawab[x[0]] !== x[4]), skor = Math.round((L.length - s.length) / L.length * 100); return { ok: true, skor, terbaik: skor, coba: 1, benar: L.length - s.length, dari: L.length, baca: [...new Set(s.map(x => x[5]))].sort((a, b) => a - b) }; }
+      return { ok: true };
+    }
+    const m = C.mhs.find(x => x[0] === q.nim), d = m ? ambil('contoh-' + q.nim, { bagian: {}, selesai: [] }) : null, taruh = () => simpan('contoh-' + q.nim, d), L = C.soal.filter(x => x[1] === +q.bab);
     if (q.a === 'masuk') return !m || q.kode !== kodeUji() ? { ok: false, pesan: 'NIM atau kode belum cocok. Kode berganti setiap hari, lihat yang terbaru di IPB Class.' } : { ok: true, nama: m[1], kelas: m[2], tgl: hariIni(), tiket: 'uji', data: d };
     d.best ||= {}; d.coba ||= {}; d.dengar ||= []; d.menit ||= {};
     if (q.a === 'simpan') { for (const b in q.bagian) d.bagian[b] = [...new Set([...(d.bagian[b] || []), ...q.bagian[b]])]; d.selesai = q.selesai; d.dengar = [...new Set([...d.dengar, ...q.dengar])]; if (q.menit) { const h = new Date(Date.now() + 252e5).toISOString(), t = h.slice(0, 10), j = +h.slice(11, 13); d.harian ||= {}; d.jam ||= {}; d.harian[t] = (d.harian[t] || 0) + q.menit; d.menit[q.bab] = (d.menit[q.bab] || 0) + q.menit; d.jam[j] = (d.jam[j] || 0) + q.menit; } taruh(); return { ok: true }; }
@@ -5921,35 +5932,35 @@ const Akses = (() => {
     if (UJI) return tiruan(q);
     try { const r = await fetch(AKSES.url, { method: 'POST', body: JSON.stringify(q), signal: AbortSignal.timeout?.(25000) }); return await r.json(); } catch { return { ok: false, luring: true, pesan: 'Server belum terjangkau. Periksa internet, lalu coba lagi.' }; }
   }
-  const akun = q => ({ ...q, nim: sesi.nim, tiket: sesi.tiket });
+  const akun = q => ({ ...q, nim: sesi.nim, tiket: sesi.tiket, ...(sesi.dosen ? { dosen: true } : {}) });
 
   /* ---------- Mengirim kemajuan ---------- */
-  const sah = () => !!sesi && sesi.tgl === hariIni();
+  const sah = () => !!sesi && (!!sesi.dosen || sesi.tgl === hariIni()), guru = () => !!sesi?.dosen; // akses dosen tidak berganti harian dan tidak direkam
   function dibaca(n, s) { if (!sesi) return; (kirimBagian[n] ||= []).push(s); kotor = true; simpan('belum', kirimBagian); simpan('kotor', true); setTimeout(cek, 600); }
   function ditandai() { if (sesi) { kotor = true; simpan('kotor', true); } }
   function didengar(n) { if (sesi) { dengar.push(n); simpan('dengarb', [...new Set([...ambil('dengarb', []), n])]); setTimeout(cek, 600); kotor = true; simpan('kotor', true); } }
   function paket() { return akun({ a: 'simpan', bagian: kirimBagian, selesai: MD.done(), menit, dengar, bab: Pod.jalan ? Pod.bab : Rel.kini }); }
   async function kirim() {
-    if (!sesi || sibuk || (!kotor && !menit)) return; sibuk = true; const p = { ...paket(), dengar: [...dengar] }, lama = JSON.stringify(kirimBagian), m = menit, r = await minta(p); sibuk = false;
+    if (!sesi || guru() || sibuk || (!kotor && !menit)) return; sibuk = true; const p = { ...paket(), dengar: [...dengar] }, lama = JSON.stringify(kirimBagian), m = menit, r = await minta(p); sibuk = false;
     if (r.ok) { kejut(r.kejutan); menit -= m; dengar = dengar.slice(p.dengar.length); if (JSON.stringify(kirimBagian) === lama && MD.done().join() === p.selesai.join()) { kirimBagian = {}; kotor = false; simpan('belum', {}); simpan('kotor', false); } } else if (r.habis) { sesi.tgl = ''; simpan('sesi', sesi); }
   }
   ['pointerdown', 'keydown', 'scroll'].forEach(e => addEventListener(e, () => { sentuh = Date.now(); }, { passive: true }));
   // Menit belajar hanya dihitung ketika Book terlihat dan dipakai atau sedang dibacakan.
   setInterval(() => { if (sesi && (Pod.jalan || (MD.page() !== 'rak' && !document.hidden && (Date.now() - sentuh < 18e4 || (Baca.audio && !Baca.audio.paused))))) { menit++; simpan('menit', ambil('menit', 0) + 1); } kirim(); cek(); if (sesi && !sah() && MD.page() !== 'rak' && !$('dialog[open]')) buka(() => {}); }, 6e4);
-  addEventListener('pagehide', () => { if (sesi && !UJI && (kotor || menit)) navigator.sendBeacon?.(AKSES.url, JSON.stringify(paket())); });
+  addEventListener('pagehide', () => { if (sesi && !guru() && !UJI && (kotor || menit)) navigator.sendBeacon?.(AKSES.url, JSON.stringify(paket())); });
 
   /* ---------- Halaman masuk ---------- */
   const kotak = (id, isi) => { let d = $('#' + id); if (!d) { d = document.createElement('dialog'); d.id = id; document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-tutup]')) d.close(); }); d.addEventListener('close', () => { if (!$('dialog[open]')) Baca.hening(); }); } d.innerHTML = isi; if (!d.open) d.showModal(); d.scrollTop = 0; return d; };
   function buka(f) {
     lanjut = f; const hafal = ambil('nim', ''), d = kotak('pmasuk', `<div class="akk"><div><small>Book Pakan Alami</small><h2>Masuk untuk belajar</h2></div><button class="gtu" data-tutup aria-label="Kembali ke rak">${SILANG}</button></div>
       <form class="akf" novalidate><label for="anim">NIM</label><input id="anim" value="${aman(hafal)}" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="Contoh: J0000260001"><label for="akode">Kode hari ini</label><input id="akode" class="kd" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="6 huruf atau angka"><p class="akb">Kode ada di halaman mata kuliah di IPB Class dan berganti setiap pukul 00.00 WIB.</p><p class="aks" role="alert"></p><button class="pri">Buka buku</button></form>
-      ${UJI ? `<div class="aku"><b>Mode uji</b><p>Data mahasiswa masih contoh. NIM <code>${window.CONTOH.mhs[0][0]}</code>, kode hari ini <code>${kodeUji()}</code>.</p><button type="button" id="aisi">Isi dengan contoh</button></div>` : ''}<p class="akp">Bab yang dibaca, menit belajar, skor, dan jumlah percobaan Anda tersimpan di Google Drive dosen.</p>`);
+      ${UJI ? `<div class="aku"><b>Mode uji</b><p>Data mahasiswa masih contoh. NIM <code>${window.CONTOH.mhs[0][0]}</code>, kode hari ini <code>${kodeUji()}</code>. Untuk mencoba akses dosen, pakai NIM <code>${window.CONTOH.dosen}</code> dengan kode yang sama.</p><button type="button" id="aisi">Isi dengan contoh</button></div>` : ''}<p class="akp">Bab yang dibaca, menit belajar, skor, dan jumlah percobaan Anda tersimpan di Google Drive dosen.</p>`);
     d.onclose = () => { if (lanjut) { lanjut = null; if (MD.page() !== 'rak') MD.go('rak'); } };
     $('#aisi')?.addEventListener('click', () => { $('#anim').value = window.CONTOH.mhs[0][0]; $('#akode').value = kodeUji(); $('.akf .pri').focus(); });
     $('.akf').onsubmit = async e => {
       e.preventDefault(); const rapi = s => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), nim = rapi($('#anim').value), kode = rapi($('#akode').value), p = $('.aks'), b = $('.akf .pri');
       if (!nim || !kode) { p.textContent = !nim ? 'Isi NIM Anda dahulu.' : 'Isi kode hari ini dahulu.'; $(!nim ? '#anim' : '#akode').focus(); return; }
-      p.textContent = ''; b.disabled = true; b.textContent = 'Memeriksa'; const r = await minta({ a: 'masuk', nim, kode }); b.disabled = false; b.textContent = 'Buka buku';
+      p.textContent = ''; b.disabled = true; b.textContent = 'Memeriksa'; const r = await minta({ a: 'masuk', nim, kode}); b.disabled = false; b.textContent = 'Buka buku';
       if (!r.ok) { p.textContent = r.pesan; $('#akode').select(); return; }
       pulihkan(nim, r); const g = lanjut; lanjut = null; d.close(); tampil(); g?.(); const h = (r.data?.hadiah || []).find(x => !ambil('lihat', []).includes(x.kode)); if (h) setTimeout(() => kejut(h), 900);
     };
@@ -5958,7 +5969,7 @@ const Akses = (() => {
   function pulihkan(nim, r) {
     const sama = ambil('nim', '') === nim, D = r.data || {}, lokal = sama ? ambil('bagian', {}) : {}, gab = {}; if (!sama) { kirimBagian = {}; kotor = false; menit = 0; simpan('belum', {}); simpan('kotor', false); simpan('menit', 0); simpan('saran', {}); }
     for (const b of new Set([...Object.keys(D.bagian || {}), ...Object.keys(lokal)])) gab[b] = [...new Set([...(D.bagian?.[b] || []), ...(lokal[b] || [])])];
-    Rel.pulih(gab); if (!kotor) MD.pulih(D.selesai || []); simpan('dengarb', D.dengar || []); simpan('coba', D.coba || {}); simpan('best', D.best || {}); simpan('hadiah', D.hadiah || []); simpan('latihan', D.latihan || {}); if (ambil('nim', '') !== nim) { simpan('tuntas', 0); simpan('draf', {}); simpan('kabar', []); } simpan('nim', nim); sesi = { nim, nama: r.nama, kelas: r.kelas, tgl: r.tgl, tiket: r.tiket, buku: r.buku }; simpan('sesi', sesi);
+    Rel.pulih(gab); if (!kotor) MD.pulih(D.selesai || []); simpan('dengarb', D.dengar || []); simpan('coba', D.coba || {}); simpan('best', D.best || {}); simpan('hadiah', D.hadiah || []); simpan('latihan', D.latihan || {}); if (ambil('nim', '') !== nim) { simpan('tuntas', 0); simpan('draf', {}); simpan('kabar', []); } simpan('nim', nim); sesi = { nim, nama: r.nama, kelas: r.kelas, tgl: r.tgl, tiket: r.tiket, buku: r.buku, ...(r.dosen ? { dosen: true } : {}) }; simpan('sesi', sesi);
   }
   function keluar() { kirim(); sesi = null; simpan('sesi', null); $('#kabar')?.remove(); $('#psaya')?.close(); tampil(); MD.go('rak'); }
 
@@ -5969,10 +5980,16 @@ const Akses = (() => {
   }
   function riwayat() {
     const Z = ambil('best', {}), C = ambil('coba', {}), S = MD.done(), B = ambil('bagian', {}), jb = Object.values(B).reduce((a, x) => a + x.length, 0), v = Object.values(Z), jc = Object.values(C).reduce((a, b) => a + b, 0);
-    kotak('psaya', `<div class="akk"><div><small>${aman(sesi.nim)}${sesi.kelas ? `, kelas ${aman(sesi.kelas)}` : ''}</small><h2>${aman(sesi.nama)}</h2></div><button class="gtu" data-tutup aria-label="Tutup">${SILANG}</button></div><dl class="akr"><div><dd>${S.length}<small> dari 14</small></dd><dt>Bab selesai</dt></div><div><dd>${jb}</dd><dt>Bagian dibaca</dt></div><div><dd>${ambil('menit', 0)}</dd><dt>Menit di perangkat ini</dt></div></dl>
-      <h3>Evaluasi</h3><p class="akb">${v.length ? `${v.length} dari 14 bab sudah dicoba, ${jc} percobaan. Rata-rata skor terbaik ${Math.round(v.reduce((a, b) => a + b, 0) / v.length)}.` : 'Kerjakan sesudah mempelajari babnya. Standar lulus 85, boleh diulang sampai tercapai.'}</p><div class="akg">${MODUL.map(m => { const s = Z[m[0]]; return `<button data-pt="${m[0]}" ${s !== undefined ? 'data-isi' : ''} aria-label="Evaluasi Bab ${m[0]}. ${m[2]}${s !== undefined ? `, skor terbaik ${s}, ${C[m[0]] || 1} percobaan` : ''}"><small>Bab ${m[0]}</small><b>${s ?? 'Mulai'}</b>${s !== undefined ? `<small>${C[m[0]] || 1}×</small>` : ''}</button>`; }).join('')}</div>${SPIL}<h3>Evaluasi sebelum ujian</h3><div class="ltg">${Object.keys(SESI).map(barisLat).join('')}</div><div class="srt" style="--p:${(tuntas() + Object.keys(ambil('latihan', {})).length) / 16 * 100}%"><h3>Sertifikat belajar</h3><p>${!siap() ? `${tuntas()} dari 14 bab dan ${Object.keys(ambil('latihan', {})).length} dari 2 evaluasi sebelum ujian sudah tuntas. Baca atau dengarkan setiap bab sampai habis, raih skor minimal 85 di evaluasinya, lalu kerjakan kedua evaluasi sebelum ujian.` : 'Semua sudah tuntas. Sertifikat Anda siap.'}</p>${!siap() ? '' : '<button class="neon" id="asr">Lihat dan unduh</button>'}<i></i></div><div class="aka">${ambil('hadiah', []).map((h, i) => `<button data-hd="${i}">Reward ${aman(h.sesi)}</button>`).join('')}${UJI ? '<button id="ahl">Contoh Evaluasi Pra-UTS</button><button id="ahd">Contoh reward</button><button id="ahs">Contoh sertifikat</button><button id="arh">Coba layar istirahat</button>' : ''}<button id="akel">Keluar</button></div>`);
+    const D = guru(); kotak('psaya', `<div class="akk"><div><small>${D ? 'Akses dosen, tidak direkam' : aman(sesi.nim)}${sesi.kelas ? `, kelas ${aman(sesi.kelas)}` : ''}</small><h2>${aman(sesi.nama)}</h2></div><button class="gtu" data-tutup aria-label="Tutup">${SILANG}</button></div><dl class="akr"><div><dd>${S.length}<small> dari 14</small></dd><dt>Bab selesai</dt></div><div><dd>${jb}</dd><dt>Bagian dibaca</dt></div><div><dd>${ambil('menit', 0)}</dd><dt>Menit di perangkat ini</dt></div></dl>
+      <h3>Evaluasi</h3><p class="akb">${v.length ? `${v.length} dari 14 bab sudah dicoba, ${jc} percobaan. Rata-rata skor terbaik ${Math.round(v.reduce((a, b) => a + b, 0) / v.length)}.` : 'Kerjakan sesudah mempelajari babnya. Standar lulus 85, boleh diulang sampai tercapai.'}</p><div class="akg">${MODUL.map(m => { const s = Z[m[0]]; return `<button data-pt="${m[0]}" ${s !== undefined ? 'data-isi' : ''} aria-label="Evaluasi Bab ${m[0]}. ${m[2]}${s !== undefined ? `, skor terbaik ${s}, ${C[m[0]] || 1} percobaan` : ''}"><small>Bab ${m[0]}</small><b>${s ?? 'Mulai'}</b>${s !== undefined ? `<small>${C[m[0]] || 1}×</small>` : ''}</button>`; }).join('')}</div>${D ? '' : SPIL}<h3>Evaluasi sebelum ujian</h3><div class="ltg">${Object.keys(SESI).map(barisLat).join('')}</div>${D ? '<h3>Tampilan mahasiswa</h3><p class="akb">Contoh layar yang muncul bagi mahasiswa.</p><div class="aka akl"><button id="ddr">Contoh reward</button><button id="dds">Contoh sertifikat</button><button id="ddi">Layar istirahat</button></div>' : ''}<div class="srt" ${D ? 'hidden' : ''} style="--p:${(tuntas() + Object.keys(ambil('latihan', {})).length) / 16 * 100}%"><h3>Sertifikat belajar</h3><p>${!siap() ? `${tuntas()} dari 14 bab dan ${Object.keys(ambil('latihan', {})).length} dari 2 evaluasi sebelum ujian sudah tuntas. Baca atau dengarkan setiap bab sampai habis, raih skor minimal 85 di evaluasinya, lalu kerjakan kedua evaluasi sebelum ujian.` : 'Semua sudah tuntas. Sertifikat Anda siap.'}</p>${!siap() ? '' : '<button class="neon" id="asr">Lihat dan unduh</button>'}<i></i></div><div class="aka">${ambil('hadiah', []).map((h, i) => `<button data-hd="${i}">Reward ${aman(h.sesi)}</button>`).join('')}${UJI && !D ? '<button id="ahl">Contoh Evaluasi Pra-UTS</button><button id="ahd">Contoh reward</button><button id="ahs">Contoh sertifikat</button><button id="arh">Coba layar istirahat</button>' : ''}<button id="akel">Keluar</button></div>`);
+    if (D) { $('#ddr').onclick = async e => { e.target.disabled = true; const r = await minta(akun({ a: 'contoh' })); e.target.disabled = false; if (r.ok) kejut(r.kejutan); else gagalDosen(r); }; $('#dds').onclick = () => sertif(true).then(() => Baca.narator('sertifikat')); $('#ddi').onclick = () => { $('#psaya').close(); Rehat.tampil(); }; }
     $('#akel').onclick = keluar; if ($('#asr')) $('#asr').onclick = () => sertif(); $('#ahl')?.addEventListener('click', () => tes('UTS', true)); $('#ahs')?.addEventListener('click', () => sertif(true).then(() => Baca.narator('sertifikat'))); $$('[data-hd]').forEach(b => b.onclick = () => kejut(ambil('hadiah', [])[b.dataset.hd])); $('#ahd')?.addEventListener('click', () => kejut({ ...window.CONTOH.kejutan, nama: sesi.nama, nim: sesi.nim })); $('#arh')?.addEventListener('click', () => { $('#psaya').close(); Rehat.tampil(); });
   }
+
+  // Kode dosen yang diganti langsung menutup akses lama pada kunjungan berikutnya.
+  function gagalDosen(r) { if (r.habis) { keluar(); buka(() => {}); $('.aks').textContent = r.pesan; } else alertKecil(r.pesan); }
+  const alertKecil = t => kotak('psaya', `<p class="akm">${aman(t)}</p><div class="aka"><button data-tutup>Tutup</button></div>`);
+  if (guru() && !UJI) minta(akun({ a: 'periksa' })).then(r => { if (r.habis) gagalDosen(r); });
 
   /* ---------- Evaluasi: 20 soal sesudah belajar, boleh diulang ---------- */
   function kartu(n) {
@@ -5980,15 +5997,15 @@ const Akses = (() => {
     k.innerHTML = `<img src="${Guru.badan(Baca.jenis)}" alt="" loading="lazy"><div><h3>Evaluasi Bab ${n}</h3><p>${z === undefined ? 'Sudah selesai belajar? Kerjakan 20 soal. Standar lulus 85, boleh diulang sampai tercapai.' : z === 100 ? `Sempurna dalam ${c} percobaan. Semua soal benar.` : `Skor terbaik ${z} dari ${c} percobaan.${z >= 85 ? ' Standar 85 sudah tercapai.' : ' Standar lulus 85, silakan ulangi.'}${L.length ? ` Baca lagi ${daftar(n, L)}, lalu coba lagi.` : ''}`}</p><div class="ptj"><button class="neon" data-pt="${n}">${z === undefined ? 'Mulai evaluasi' : 'Coba lagi'}</button>${SPIL}</div></div>${z === undefined ? '' : `<b class="ptn">${z}</b>`}`; kartuLat(n);
   }
   /* ---------- Latihan ujian: terbuka setelah semua bab sesinya dibaca atau didengar. Satu kali, nilai berapa pun diterima. ---------- */
-  const babSesi = z => MODUL.map(m => m[0]).filter(b => b >= SESI[z][0] && b <= SESI[z][1]), nBaca = z => babSesi(z).filter(habis).length, terbuka = z => nBaca(z) === babSesi(z).length;
-  const barisLat = z => { const h = ambil('latihan', {})[z], [a, b] = SESI[z], n = nBaca(z), T = b - a + 1, dr = Object.keys(ambil('draf', {})[z] || {}).length; return `<div class="ltk" ${h ? 'data-isi' : ''} style="--p:${h ? 100 : n / T * 100}%"><div><b>Evaluasi Pra-${z}</b><p>${h ? `${h.dari ? `${h.benar} dari ${h.dari} benar` : 'Nilai dari IPB Class'}. Tercatat di sertifikat.` : terbuka(z) ? !UJI ? `50 soal gabungan Bab ${a} sampai ${b} di IPB Class. Satu kali kesempatan.` : dr ? `${dr} dari 50 soal sudah dijawab.` : `50 soal gabungan Bab ${a} sampai ${b}. Satu kali kesempatan.` : `Terbuka setelah Bab ${a} sampai ${b} selesai dibaca. Baru ${n} dari ${T} bab.`}</p></div>${h ? `<button data-pt="${z}" aria-label="Lihat hasil Evaluasi Pra-${z}, nilai ${h.skor}"><strong>${h.skor}</strong></button>` : `<button class="${terbuka(z) ? 'neon' : ''}" data-pt="${z}" ${terbuka(z) ? '' : 'disabled'}>${!terbuka(z) ? 'Terkunci' : !UJI ? 'Buka IPB Class' : dr ? 'Lanjutkan' : 'Mulai'}</button>`}<i></i></div>`; };
+  const babSesi = z => MODUL.map(m => m[0]).filter(b => b >= SESI[z][0] && b <= SESI[z][1]), nBaca = z => babSesi(z).filter(habis).length, terbuka = z => guru() || nBaca(z) === babSesi(z).length;
+  const barisLat = z => { const h = ambil('latihan', {})[z], [a, b] = SESI[z], n = nBaca(z), T = b - a + 1, dr = Object.keys(ambil('draf', {})[z] || {}).length; return `<div class="ltk" ${h ? 'data-isi' : ''} style="--p:${h ? 100 : n / T * 100}%"><div><b>Evaluasi Pra-${z}</b><p>${h ? `${h.dari ? `${h.benar} dari ${h.dari} benar` : 'Nilai dari IPB Class'}. Tercatat di sertifikat.` : terbuka(z) ? !UJI || guru() ? `50 soal gabungan Bab ${a} sampai ${b} di IPB Class. Satu kali kesempatan.` : dr ? `${dr} dari 50 soal sudah dijawab.` : `50 soal gabungan Bab ${a} sampai ${b}. Satu kali kesempatan.` : `Terbuka setelah Bab ${a} sampai ${b} selesai dibaca. Baru ${n} dari ${T} bab.`}</p></div>${h ? `<button data-pt="${z}" aria-label="Lihat hasil Evaluasi Pra-${z}, nilai ${h.skor}"><strong>${h.skor}</strong></button>` : `<button class="${terbuka(z) ? 'neon' : ''}" data-pt="${z}" ${terbuka(z) ? '' : 'disabled'}>${!terbuka(z) ? 'Terkunci' : !UJI || guru() ? 'Buka IPB Class' : dr ? 'Lanjutkan' : 'Mulai'}</button>`}<i></i></div>`; };
   function kartuLat(n) {
     const z = Object.keys(SESI).find(z => n >= SESI[z][0] && n <= SESI[z][1]), k = $('#ptk'); let e = $('#plt'); if (!e) { e = document.createElement('section'); e.id = 'plt'; } k.after(e);
     e.hidden = !sesi || !(n === SESI[z][1] || (terbuka(z) && !ambil('latihan', {})[z])); e.innerHTML = barisLat(z);
   }
   // Pemberitahuan kecil satu kali saat latihannya baru terbuka. Tidak menutupi bacaan.
   function cekLatihan() {
-    if (!sah() || $('dialog[open]') || $('#kabar')) return; const z = Object.keys(SESI).find(z => terbuka(z) && !ambil('latihan', {})[z] && !ambil('kabar', []).includes(z)); if (!z) return;
+    if (!sah() || guru() || $('dialog[open]') || $('#kabar')) return; const z = Object.keys(SESI).find(z => terbuka(z) && !ambil('latihan', {})[z] && !ambil('kabar', []).includes(z)); if (!z) return;
     simpan('kabar', [...ambil('kabar', []), z]); if (Rel.kini && MD.page() === 'bab') kartuLat(Rel.kini); const e = document.createElement('div'); e.id = 'kabar'; e.setAttribute('role', 'status'); e.innerHTML = `<img src="${Guru.badan(Baca.jenis)}" alt=""><div><b>Evaluasi Pra-${z} terbuka</b><p>Bab ${SESI[z][0]} sampai ${SESI[z][1]} sudah selesai Anda pelajari.</p></div><button class="neon" data-pt="${z}">${UJI ? 'Mulai' : 'Buka IPB Class'}</button><button class="gtu" aria-label="Nanti saja">${SILANG}</button>`; document.body.append(e); e.onclick = v => { if (v.target.closest('button')) e.remove(); };
   }
   const cek = () => { cekLatihan(); cekSertif(); }, siap = () => tuntas() >= 14 && lengkap();
@@ -6002,10 +6019,10 @@ const Akses = (() => {
   }
   const daftar = (n, L) => L.map(x => `<a href="#bab-${n}-${x}">${n}.${x} ${MATERI[n].s[x - 1][0]}</a>`).join(', ');
   async function tes(n, contoh) {
-    const z = SESI[n] ? n : null, judul = z ? `Evaluasi Pra-${z}` : `Bab ${n}`; if (z && !UJI) return open(KUIS[z] || KELAS, '_blank', 'noopener');
+    const z = SESI[n] ? n : null, judul = z ? `Evaluasi Pra-${z}` : `Bab ${n}`; if (z && (!UJI || guru())) return open(KUIS[z] || KELAS, '_blank', 'noopener');
     $('#psaya')?.close(); if (!sah()) return buka(() => tes(n, contoh)); Baca.jeda(); const d = kotak('ptes', '<p class="akm">Menyiapkan soal</p>'), r = z ? (await kirim(), await minta(akun({ a: 'latihan', sesi: z, contoh }))) : await minta(akun({ a: 'soal', bab: n }));
     if (r.hasil) { simpan('latihan', { ...ambil('latihan', {}), [z]: r.hasil }); return hasilLat(z, r.hasil); }
-    if (!r.ok || !r.soal?.length) { d.innerHTML = `<p class="akm">${aman(r.pesan || 'Soal bab ini belum tersedia.')}</p><div class="aka"><button data-tutup>Tutup</button></div>`; if (r.habis) { d.close(); sesi.tgl = ''; buka(() => tes(n, contoh)); } return; }
+    if (!r.ok || !r.soal?.length) { d.innerHTML = `<p class="akm">${aman(r.pesan || 'Soal bab ini belum tersedia.')}</p><div class="aka"><button data-tutup>Tutup</button></div>`; if (r.habis) { d.close(); if (guru()) gagalDosen(r); else { sesi.tgl = ''; buka(() => tes(n, contoh)); } } return; }
     // Urutan diacak tiap percobaan. Soal sulit ditaruh di belakang supaya mulainya ringan.
     const J = {}, acak = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), Q = [...acak(r.soal.filter(x => !x.s)), ...acak(r.soal.filter(x => x.s))], O = Object.fromEntries(Q.map(q => [q.k, acak([0, 1, 2, 3])])); let i = 0, tunggu = 0, yakin = 0;
     // Jawaban latihan ujian disimpan di perangkat, jadi bisa dilanjutkan bila halamannya tertutup.
@@ -6035,14 +6052,14 @@ const Akses = (() => {
   async function sertif(contoh) {
     const r = contoh ? { ok: true, ...Sertif.contoh() } : await minta(akun({ a: 'sertifikat', guru: Baca.jenis }));
     if (!r.ok) { const d = kotak('psaya', `<p class="akm">${aman(r.pesan)}</p><div class="aka"><button data-tutup>Tutup</button></div>`); return d; } if (!contoh) simpan('tuntas', r.waktu);
-    return Sertif.lihat({ ...r, jenis: 'sertifikat', nama: sesi.nama, nim: sesi.nim, kelas: sesi.kelas, guru: Baca.jenis, waktu: new Date(r.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }), contoh: contoh || !!window.CONTOH });
+    return Sertif.lihat({ ...r, jenis: 'sertifikat', nama: guru() ? 'Mahasiswa Contoh' : sesi.nama, nim: guru() ? 'J0000260001' : sesi.nim, kelas: guru() ? 'A1' : sesi.kelas, guru: Baca.jenis, waktu: new Date(r.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }), contoh: contoh || !!window.CONTOH });
   }
   // Muncul sendiri satu kali saat syaratnya baru terpenuhi, kecuali layar kejutan sedang tampil.
-  function cekSertif() { if (!sesi || !siap() || ambil('tuntas', 0) || $('#pkej')?.open || $('#ptes')?.open || $('#pod')?.open || $('#pser')?.open) return; kirim().then(() => sertif()).then(() => { if ($('#pser')?.open) Baca.narator('sertifikat'); }); }
+  function cekSertif() { if (!sesi || guru() || !siap() || ambil('tuntas', 0) || $('#pkej')?.open || $('#ptes')?.open || $('#pod')?.open || $('#pser')?.open) return; kirim().then(() => sertif()).then(() => { if ($('#pser')?.open) Baca.narator('sertifikat'); }); }
   /* ---------- Layar kejutan. Isinya dikirim server hanya kepada yang berhak. ---------- */
   function kejut(h) {
-    if (!h) return; h = { ...h, guru: Baca.jenis }; const H = ambil('hadiah', []); if (h.kode !== window.CONTOH?.kejutan.kode) { if (!H.some(x => x.kode === h.kode)) simpan('hadiah', [...H, h]); simpan('lihat', [...new Set([...ambil('lihat', []), h.kode])]); }
-    $$('dialog[open]').forEach(d => d.close()); const top = h.ke ? `Top ${h.ke}` : '', D = { jenis: 'poster', ...h, kelas: sesi?.kelas, contoh: h.kode === window.CONTOH?.kejutan.kode };
+    if (!h) return; h = { ...h, guru: Baca.jenis }; const H = ambil('hadiah', []); if (h.kode !== 'UTS-CONTOH') { if (!H.some(x => x.kode === h.kode)) simpan('hadiah', [...H, h]); simpan('lihat', [...new Set([...ambil('lihat', []), h.kode])]); }
+    $$('dialog[open]').forEach(d => d.close()); const top = h.ke ? `Top ${h.ke}` : '', D = { jenis: 'poster', ...h, kelas: sesi?.kelas, contoh: h.kode === 'UTS-CONTOH' };
     const d = kotak('pkej', `<canvas aria-hidden="true"></canvas><button class="gtu" data-tutup aria-label="Tutup">${SILANG}</button><div class="kdh" aria-hidden="true"><i class="ksn"></i><div class="kps"><img alt=""></div><div class="kdb"><i class="kdt"><u></u></i><i class="kdk"></i></div></div>
       <div class="kji"><p class="kjs">Reward sesi ${aman(h.sesi)}</p><h2>${top ? `Selamat, Anda peringkat ${h.ke}!` : 'Selamat, Anda tuntas!'}</h2><p>${aman(h.isi)}${h.rata === undefined ? '' : ` Rata-rata Anda <b>${aman(String(h.rata).replace('.', ','))}</b>.`}</p>
       <ol class="kjl"><li><b>Unduh poster</b><span>Ini bukti Anda, dengan kode ${aman(h.kode)}.</span></li>${top ? '<li><b>Tunjukkan kepada dosen</b><span>Bawa pada pertemuan berikutnya.</span></li><li><b>Minta hadiah Anda</b><span>Dosen mencocokkan kode dan peringkat akhir.</span></li>' : `<li><b>Simpan sebagai bukti</b><span>Hadiah diberikan kepada ${aman(h.dari || 3)} peringkat teratas.</span></li><li><b>Naikkan rata-rata Anda</b><span>Evaluasi bab boleh diulang, dan peringkat ikut berubah.</span></li>`}</ol>
