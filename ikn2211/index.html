@@ -5674,8 +5674,9 @@ const Baca = (() => {
   // Dipanggil oleh menu Pilih Guru: id null berarti tanpa suara; sapa true berarti guru langsung menyapa.
   function guru(id, sapaKini) { simpan('sudah', '1'); simpan('sapa', id ? '1' : '0'); if (id) { const lagi = bab && B && !B.hidden; ganti(id); simpan('suara', id); if (sapaKini && !lagi) halo(); } else tutup(); pilihan(); }
   // Narator utama, suara yang sama dengan layar pembuka: pustaka, bab, lulus, ulang, sertifikat, hadiah, kopi.
-  const N = new Audio(); let tunda = 0;
-  function narator(k, nanti = 0) { clearTimeout(tunda); N.pause(); if (ada('sapa', '1') === '0') return Promise.resolve(); return new Promise(r => { tunda = setTimeout(() => { if (!A.paused) A.pause(); N.src = Lab.berkas(`suara/narator-${k}.mp3`); N.play().then(() => r(true), () => r(false)); }, nanti); }); }
+  // Tiga popup memakai rekaman narator yang sudah digabung dengan musik pendek (vo/jingle.py).
+  const N = new Audio(), POP = new Set(['hadiah', 'kopi', 'sertifikat']); let tunda = 0;
+  function narator(k, nanti = 0) { clearTimeout(tunda); N.pause(); if (ada('sapa', '1') === '0') return Promise.resolve(); return new Promise(r => { tunda = setTimeout(() => { if (!A.paused) A.pause(); N.src = Lab.berkas(`suara/${POP.has(k) ? 'popup' : 'narator'}-${k}.mp3`); N.play().then(() => r(true), () => r(false)); }, nanti); }); }
   const hening = () => { clearTimeout(tunda); N.pause(); };
   function henti() { hening(); A.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   function tutup() { henti(); if (B) B.hidden = true; document.body.classList.remove('membaca'); blok.forEach(e => e.classList.remove('dibaca')); kini = -1; bab = 0; lukis(); }
@@ -5873,7 +5874,7 @@ const Sertif = (() => {
     const a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = nama; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3e4); return b.size;
   }
   async function lihat(d) {
-    document.querySelectorAll('dialog[open]').forEach(e => e.close()); let D = document.querySelector('#pser'); if (!D) { D = document.createElement('dialog'); D.id = 'pser'; D.tabIndex = -1; D.setAttribute('aria-label', 'Sertifikat belajar'); document.body.append(D); }
+    document.querySelectorAll('dialog[open]').forEach(e => e.close()); let D = document.querySelector('#pser'); if (!D) { D = document.createElement('dialog'); D.id = 'pser'; D.tabIndex = -1; D.setAttribute('aria-label', 'Sertifikat belajar'); document.body.append(D); D.addEventListener('close', () => { if (!document.querySelector('dialog[open]')) Baca.hening(); }); }
     D.innerHTML = '<p class="akm">Menyiapkan sertifikat</p>'; D.showModal(); D.focus(); const c = [await gambar(d), await gambar(d, 2)], nama = d.nama.replace(/[<>"&]/g, ''); D.innerHTML = `${c.map((c, i) => `<img src="${c.toDataURL('image/jpeg', .9)}" alt="${i ? 'Halaman 2, capaian dan statistik belajar' : 'Halaman 1, sertifikat belajar'} atas nama ${nama}">`).join('')}<div class="pso"><button class="neon" data-u>Unduh PDF, 2 halaman</button><button data-x>Tutup</button></div><p>Bila unduhan tidak berjalan di HP, tekan lama gambarnya lalu simpan.</p>`;
     D.querySelector('[data-u]').onclick = e => { e.target.disabled = true; unduh(d).finally(() => { e.target.disabled = false; }); }; D.querySelector('[data-x]').onclick = () => D.close();
   }
@@ -5937,7 +5938,7 @@ const Akses = (() => {
   addEventListener('pagehide', () => { if (sesi && !UJI && (kotor || menit)) navigator.sendBeacon?.(AKSES.url, JSON.stringify(paket())); });
 
   /* ---------- Halaman masuk ---------- */
-  const kotak = (id, isi) => { let d = $('#' + id); if (!d) { d = document.createElement('dialog'); d.id = id; document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-tutup]')) d.close(); }); d.addEventListener('close', () => Baca.hening()); } d.innerHTML = isi; if (!d.open) d.showModal(); d.scrollTop = 0; return d; };
+  const kotak = (id, isi) => { let d = $('#' + id); if (!d) { d = document.createElement('dialog'); d.id = id; document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-tutup]')) d.close(); }); d.addEventListener('close', () => { if (!$('dialog[open]')) Baca.hening(); }); } d.innerHTML = isi; if (!d.open) d.showModal(); d.scrollTop = 0; return d; };
   function buka(f) {
     lanjut = f; const hafal = ambil('nim', ''), d = kotak('pmasuk', `<div class="akk"><div><small>Book Pakan Alami</small><h2>Masuk untuk belajar</h2></div><button class="gtu" data-tutup aria-label="Kembali ke rak">${SILANG}</button></div>
       <form class="akf" novalidate><label for="anim">NIM</label><input id="anim" value="${aman(hafal)}" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="Contoh: J0000260001"><label for="akode">Kode hari ini</label><input id="akode" class="kd" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="6 huruf atau angka"><p class="akb">Kode ada di halaman mata kuliah di IPB Class dan berganti setiap pukul 00.00 WIB.</p><p class="aks" role="alert"></p><button class="pri">Buka buku</button></form>
@@ -5969,7 +5970,7 @@ const Akses = (() => {
     const Z = ambil('best', {}), C = ambil('coba', {}), S = MD.done(), B = ambil('bagian', {}), jb = Object.values(B).reduce((a, x) => a + x.length, 0), v = Object.values(Z), jc = Object.values(C).reduce((a, b) => a + b, 0);
     kotak('psaya', `<div class="akk"><div><small>${aman(sesi.nim)}${sesi.kelas ? `, kelas ${aman(sesi.kelas)}` : ''}</small><h2>${aman(sesi.nama)}</h2></div><button class="gtu" data-tutup aria-label="Tutup">${SILANG}</button></div><dl class="akr"><div><dd>${S.length}<small> dari 14</small></dd><dt>Bab selesai</dt></div><div><dd>${jb}</dd><dt>Bagian dibaca</dt></div><div><dd>${ambil('menit', 0)}</dd><dt>Menit di perangkat ini</dt></div></dl>
       <h3>Evaluasi</h3><p class="akb">${v.length ? `${v.length} dari 14 bab sudah dicoba, ${jc} percobaan. Rata-rata skor terbaik ${Math.round(v.reduce((a, b) => a + b, 0) / v.length)}.` : 'Kerjakan sesudah mempelajari babnya. Standar lulus 85, boleh diulang sampai tercapai.'}</p><div class="akg">${MODUL.map(m => { const s = Z[m[0]]; return `<button data-pt="${m[0]}" ${s !== undefined ? 'data-isi' : ''} aria-label="Evaluasi Bab ${m[0]}. ${m[2]}${s !== undefined ? `, skor terbaik ${s}, ${C[m[0]] || 1} percobaan` : ''}"><small>Bab ${m[0]}</small><b>${s ?? 'Mulai'}</b>${s !== undefined ? `<small>${C[m[0]] || 1}×</small>` : ''}</button>`; }).join('')}</div>${SPIL}<h3>Evaluasi sebelum ujian</h3><div class="ltg">${Object.keys(SESI).map(barisLat).join('')}</div><div class="srt" style="--p:${(tuntas() + Object.keys(ambil('latihan', {})).length) / 16 * 100}%"><h3>Sertifikat belajar</h3><p>${!siap() ? `${tuntas()} dari 14 bab dan ${Object.keys(ambil('latihan', {})).length} dari 2 evaluasi sebelum ujian sudah tuntas. Baca atau dengarkan setiap bab sampai habis, raih skor minimal 85 di evaluasinya, lalu kerjakan kedua evaluasi sebelum ujian.` : 'Semua sudah tuntas. Sertifikat Anda siap.'}</p>${!siap() ? '' : '<button class="neon" id="asr">Lihat dan unduh</button>'}<i></i></div><div class="aka">${ambil('hadiah', []).map((h, i) => `<button data-hd="${i}">Reward ${aman(h.sesi)}</button>`).join('')}${UJI ? '<button id="ahl">Contoh Evaluasi Pra-UTS</button><button id="ahd">Contoh reward</button><button id="ahs">Contoh sertifikat</button><button id="arh">Coba layar istirahat</button>' : ''}<button id="akel">Keluar</button></div>`);
-    $('#akel').onclick = keluar; if ($('#asr')) $('#asr').onclick = () => sertif(); $('#ahl')?.addEventListener('click', () => tes('UTS', true)); $('#ahs')?.addEventListener('click', () => sertif(true)); $$('[data-hd]').forEach(b => b.onclick = () => kejut(ambil('hadiah', [])[b.dataset.hd])); $('#ahd')?.addEventListener('click', () => kejut({ ...window.CONTOH.kejutan, nama: sesi.nama, nim: sesi.nim })); $('#arh')?.addEventListener('click', () => { $('#psaya').close(); Rehat.tampil(); });
+    $('#akel').onclick = keluar; if ($('#asr')) $('#asr').onclick = () => sertif(); $('#ahl')?.addEventListener('click', () => tes('UTS', true)); $('#ahs')?.addEventListener('click', () => sertif(true).then(() => Baca.narator('sertifikat'))); $$('[data-hd]').forEach(b => b.onclick = () => kejut(ambil('hadiah', [])[b.dataset.hd])); $('#ahd')?.addEventListener('click', () => kejut({ ...window.CONTOH.kejutan, nama: sesi.nama, nim: sesi.nim })); $('#arh')?.addEventListener('click', () => { $('#psaya').close(); Rehat.tampil(); });
   }
 
   /* ---------- Evaluasi: 20 soal sesudah belajar, boleh diulang ---------- */
@@ -6036,7 +6037,7 @@ const Akses = (() => {
     return Sertif.lihat({ ...r, jenis: 'sertifikat', nama: sesi.nama, nim: sesi.nim, kelas: sesi.kelas, guru: Baca.jenis, waktu: new Date(r.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }), contoh: contoh || !!window.CONTOH });
   }
   // Muncul sendiri satu kali saat syaratnya baru terpenuhi, kecuali layar kejutan sedang tampil.
-  function cekSertif() { if (!sesi || !siap() || ambil('tuntas', 0) || $('#pkej')?.open || $('#ptes')?.open || $('#pod')?.open || $('#pser')?.open) return; kirim().then(() => sertif()).then(() => Baca.narator('sertifikat')); }
+  function cekSertif() { if (!sesi || !siap() || ambil('tuntas', 0) || $('#pkej')?.open || $('#ptes')?.open || $('#pod')?.open || $('#pser')?.open) return; kirim().then(() => sertif()).then(() => { if ($('#pser')?.open) Baca.narator('sertifikat'); }); }
   /* ---------- Layar kejutan. Isinya dikirim server hanya kepada yang berhak. ---------- */
   function kejut(h) {
     if (!h) return; h = { ...h, guru: Baca.jenis }; const H = ambil('hadiah', []); if (h.kode !== window.CONTOH?.kejutan.kode) { if (!H.some(x => x.kode === h.kode)) simpan('hadiah', [...H, h]); simpan('lihat', [...new Set([...ambil('lihat', []), h.kode])]); }
@@ -6045,9 +6046,8 @@ const Akses = (() => {
       <div class="kji"><p class="kjs">Reward sesi ${aman(h.sesi)}</p><h2>${top ? `Selamat, Anda ${top}!` : 'Selamat, Anda tuntas!'}</h2><p>${aman(h.isi)}${h.rata === undefined ? '' : ` Rata-rata Anda <b>${aman(String(h.rata).replace('.', ','))}</b>.`}</p>
       <ol class="kjl"><li><b>Unduh poster</b><span>Ini bukti Anda, dengan kode ${aman(h.kode)}.</span></li>${top ? '<li><b>Tunjukkan kepada dosen</b><span>Bawa pada pertemuan berikutnya.</span></li><li><b>Minta hadiah Anda</b><span>Dosen mencocokkan kode dan peringkat akhir.</span></li>' : `<li><b>Simpan sebagai bukti</b><span>Hadiah diberikan kepada ${aman(h.dari || 3)} peringkat teratas.</span></li><li><b>Naikkan rata-rata Anda</b><span>Evaluasi bab boleh diulang, dan peringkat ikut berubah.</span></li>`}</ol>
       <button class="neon kjb">Unduh poster</button></div>`);
-    Sertif.gambar(D, 1, .5).then(c => { const i = $('.kps img', d); if (!i) return; i.src = c.toDataURL('image/jpeg', .88); i.alt = `Poster ${top || 'reward'} atas nama ${h.nama}`; d.classList.remove('buka2'); void d.offsetWidth; d.classList.add('buka2'); setTimeout(() => { if (d.open) kertas($('canvas', d), d); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1150); });
+    Sertif.gambar(D, 1, .5).then(c => { const i = $('.kps img', d); if (!i) return; i.src = c.toDataURL('image/jpeg', .88); i.alt = `Poster ${top || 'reward'} atas nama ${h.nama}`; d.classList.remove('buka2'); void d.offsetWidth; d.classList.add('buka2'); if (d.open) Baca.narator(top ? 'hadiah' : 'bab', top ? 0 : 1200); setTimeout(() => { if (d.open) kertas($('canvas', d), d); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1150); });
     $('.kjb', d).onclick = e => { const b = e.currentTarget; b.disabled = true; Sertif.unduh(D).finally(() => { b.disabled = false; }); };
-    Baca.narator(top ? 'hadiah' : 'bab', 1200);
   }
   function kertas(c, d) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const g = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, K = Array.from({ length: 84 }, (_, i) => ({ x: Math.random() * W, y: -Math.random() * H, v: 1.6 + Math.random() * 2.6, r: Math.random() * 6, s: 5 + Math.random() * 7, w: ['#c9f26b', '#ffd36b', '#5fe3d9', '#ff8a5c', '#ffffff'][i % 5] })); let n = 0;
@@ -6194,7 +6194,7 @@ const Rehat = (() => {
   function tampil(menit = BATAS) {
     if (!D) rangka(); if (D.open) return; mainkan = !!Baca.audio && !Baca.audio.paused; if (mainkan) Baca.jeda();
     D.classList.remove('jeda', 'usai'); $('.rbw', D).hidden = true; $('.rks', D).inert = false; $('.rcg', D).tabIndex = -1; $('.rwt', D).textContent = `${lama(menit)} belajar tanpa henti`; $('.rps', D).textContent = `Anda sudah belajar selama ${lama(menit)}. Supaya tetap fokus, istirahat sejenak. Ngopi atau ngeteh dulu, lalu lanjut lagi.`; $('.rla time', D).textContent = jam(LAGU);
-    D.showModal(); D.scrollTop = 0; D.focus({ preventScroll: true }); A.preload = 'auto'; A.src = Lab.berkas('suara/lagu-segar.mp3'); Baca.narator('kopi', 700); try { K3 = cangkir($('canvas', D)); } catch { D.classList.add('tanpa'); }
+    D.showModal(); D.scrollTop = 0; D.focus({ preventScroll: true }); A.preload = 'auto'; A.src = Lab.berkas('suara/lagu-segar.mp3'); Baca.narator('kopi', 300); try { K3 = cangkir($('canvas', D)); } catch { D.classList.add('tanpa'); }
   }
   let detak, mulai = 0, bunyi = false;
   function rehat() {
