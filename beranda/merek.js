@@ -3,12 +3,13 @@ const TULISAN = { kotak: '-6 -140 4696 1030', huruf: ['M236 660 18 0H175L331 538
 
 // Merek Ventagon: logo yang bergerak dan tulisan bergradasi. Satu huruf khas: o berbentuk pentagon limau.
 const Merek = (() => {
+  const gambar = new URL('ventagon.webp', document.currentScript.src).href;
   const [X, , L] = TULISAN.kotak.split(' ').map(Number), O = 6, D = TULISAN.huruf.filter((_, i) => i !== O).join(' '), WARNA = [[0, '#ffffff'], [.35, '#a9f3f2'], [.7, '#4fd6e6'], [1, '#c9f8ff']], LIMAU = [[0, '#f0ffb0'], [.45, '#c8f560'], [1, '#7fdc3c']];
   const st = a => a.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join(''); let n = 0;
   const tulis = () => { const i = ++n; return `<svg class="tul" viewBox="${TULISAN.kotak}" role="img" aria-label="Ventagon"><defs><linearGradient id="tg${i}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${L}" y2="300">${st(WARNA)}</linearGradient><linearGradient id="th${i}" x1="0" y1="0" x2=".6" y2="1">${st(LIMAU)}</linearGradient></defs><path fill="url(#tg${i})" d="${D}"/><path class="tuo" fill="url(#th${i})" fill-rule="evenodd" d="${TULISAN.huruf[O]}"/></svg>`; };
-  const logo = () => { const u = new URL('beranda/ventagon.webp', document.baseURI).href; return `<span class="lgo" style="--lg:url(${u})"><img src="${u}" alt=""></span>`; };
+  const logo = () => { const u = gambar; return `<span class="lgo" style="--lg:url(${u})"><img src="${u}" alt=""></span>`; };
   // Untuk kanvas (sampul 3D, sertifikat, poster): X kiri, y garis dasar, u ukuran huruf. Mengembalikan lebarnya.
   function kanvas(x, kiri, y, u, polos) { const s = u / 1000, g = x.createLinearGradient(0, 0, L, 300), h = x.createLinearGradient(3300, 100, 3800, 660); WARNA.forEach(a => g.addColorStop(...a)); LIMAU.forEach(a => h.addColorStop(...a)); x.save(); x.translate(kiri, y - 660 * s); x.scale(s, s); x.fillStyle = polos || g; x.fill(new Path2D(D)); x.fillStyle = polos || h; x.fill(new Path2D(TULISAN.huruf[O]), 'evenodd'); x.restore(); return L * s; }
   document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-merek]').forEach(e => { e.innerHTML = logo() + tulis(); }));
-  return { tulis, logo, kanvas, O: TULISAN.huruf[O] };
+  return { tulis, logo, kanvas, gambar, O: TULISAN.huruf[O] };
 })();
