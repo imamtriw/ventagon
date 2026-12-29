@@ -4,6 +4,8 @@ Situs Ventagon: https://imamtriw.github.io/ventagon/
 
 - `index.html` dan `beranda/`: home dengan rak semua buku. Daftar bukunya ada di `beranda/daftar.js`.
 - `ikn2207/`: buku Teknik Produksi dan Pengelolaan Pakan.
+  - `materi.html` dan `materi/`: Bab 1 sampai 14, peta belajar, glosarium, kartu hafalan, animasi, dan suara Varuna (`materi/suara/bab1.mp3` sampai `bab14.mp3`).
+  - `lab.html`: Pabrik 3D, formulasi, uji pakan, dan statistika.
 - `ikn2211/`: buku Teknik Produksi dan Rekayasa Pakan Alami.
 - `suara/`: audio guru. Satu folder per guru, satu berkas MP3 per bab.
 
