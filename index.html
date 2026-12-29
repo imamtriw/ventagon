@@ -1,4 +1,28 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ventagon</title>
-<script>location.replace('ikn2211/' + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=ikn2211/"></noscript>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#04252d;font-family:Arial,sans-serif}a{color:#c8f560}</style></head><body><a href="ikn2211/">Buka Ventagon</a></body></html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ventagon</title>
+<script>
+// Tautan lama yang menuju isi buku lewat alamat utama, misalnya /ventagon/#bab-3, tetap sampai ke buku IKN2211.
+if (location.search || !/^#?(rak)?$/.test(location.hash)) location.replace('ikn2211/' + location.search + location.hash);
+</script>
+<link rel="icon" type="image/webp" href="beranda/ventagon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="beranda/gaya.css">
+</head>
+<body class="dirak">
+<div id="buka" aria-label="Pembuka Ventagon"><div class="bks" aria-hidden="true"></div><div class="bkr" aria-hidden="true"></div><div class="bkc" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><img class="bkl" alt=""><i class="bkf" aria-hidden="true"></i><div class="bkp"><h2><small><span>Welcome to</span></small><span class="hr" aria-hidden="true"><i style="--n:0">V</i></span><span class="hr" aria-hidden="true"><i style="--n:1">e</i></span><span class="hr" aria-hidden="true"><i style="--n:2">n</i></span><span class="hr" aria-hidden="true"><i style="--n:3">t</i></span><span class="hr" aria-hidden="true"><i style="--n:4">a</i></span><span class="hr" aria-hidden="true"><i style="--n:5">g</i></span><span class="hr" aria-hidden="true"><i style="--n:6"><svg class="tuo" viewBox="3430 98 599 570" aria-hidden="true"><path fill="#c8f560" fill-rule="evenodd" d="M3657 151Q3730 98 3802 151L3956 263Q4029 316 4001 402L3943 583Q3915 668 3825 668L3634 668Q3544 668 3517 583L3458 402Q3430 316 3503 263zM3702 297Q3730 277 3757 297L3834 353Q3861 373 3851 405L3822 495Q3811 528 3777 528L3682 528Q3648 528 3638 495L3608 405Q3598 373 3625 353z"/></svg></i></span><span class="hr" aria-hidden="true"><i style="--n:7">n</i></span><b class="sr">Ventagon</b></h2><p class="bkm"><span>Descend,</span> <span>discover,</span> <span>and awaken your strength.</span></p></div><p class="bkg" aria-hidden="true">Ketuk layar untuk suara</p><button type="button" class="bkx" aria-label="Lewati pembuka" title="Lewati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>
+<main><section id="s-rak" class="on"><div id="rak"></div></section></main>
+<noscript><style>#buka{display:none}</style><p><a href="ikn2207/">IKN2207 Teknik Produksi dan Pengelolaan Pakan</a></p><p><a href="ikn2211/">IKN2211 Teknik Produksi dan Rekayasa Pakan Alami</a></p></noscript>
+<footer><div class="wrap"><div class="fat"><div><p class="fvt" data-merek></p><p class="mto"><span>Sendiri kita setetes,</span> <span>bersama kita lautan</span></p></div><svg class="fik" viewBox="20 18 564 214" aria-hidden="true"><defs><linearGradient id="fikg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f560" stop-opacity=".5"/><stop offset=".45" stop-color="#5cc3c4" stop-opacity=".26"/><stop offset="1" stop-color="#5cc3c4" stop-opacity=".03"/></linearGradient></defs><g fill="none" stroke="url(#fikg)" stroke-width="1.300" stroke-linejoin="round"><path d="M22 20h52v210H22z"/><path d="M124 20h52v84l78-84h65l-88 92 96 118h-66l-67-85-18 19v66h-52z"/><path d="M372 20h50l110 130V20h50v210h-48L422 98v132h-50z"/></g></svg></div><dl class="fki"><div><dt>Content by</dt><dd>Team Teaching</dd></div><div><dt>Website by</dt><dd>Dr. Imam Tri Wahyudi</dd></div><div><dt>Program studi</dt><dd>Teknologi dan Manajemen Pembenihan Ikan</dd></div><div><dt>Kampus</dt><dd><span>Sekolah Vokasi,</span> <span>IPB University</span></dd></div></dl></div></footer>
+<script src="beranda/three.js"></script>
+<script src="beranda/merek.js"></script>
+<script src="beranda/rak3d.js"></script>
+<script src="beranda/rak.js"></script>
+<script src="beranda/pembuka.js"></script>
+</body>
+</html>
