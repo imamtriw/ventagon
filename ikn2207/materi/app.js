@@ -32,7 +32,7 @@ const Sisi = (() => {
       $1('#msl').onclick = () => { MD.selesai(n); tb(n); Rel.kemajuan(); };
       if (window.THREE) $n('[data-adegan]', el).forEach(Peraga.pasang);
     }
-    aktif = terakhir = n; tb(n); io?.disconnect(); io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) Rel.sub(aktif, e.target.dataset.s); }), { rootMargin: '-12% 0px -70% 0px' }); $n('.msk', el).forEach(x => io.observe(x)); Rel.sub(n, s || 1);
+    aktif = terakhir = n; tb(n); Kuis.kartu(n); io?.disconnect(); io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) Rel.sub(aktif, e.target.dataset.s); }), { rootMargin: '-12% 0px -70% 0px' }); $n('.msk', el).forEach(x => io.observe(x)); Rel.sub(n, s || 1);
     if (s) { const q = $1(`#m-${n}-${s}`), ke = () => q?.scrollIntoView({ block: 'start' }); ke(); setTimeout(ke, 80); }
   }
   const tb = n => { const d = MD.done().includes(n), b = $1('#msl'); b.textContent = d ? `Bab ${n} sudah selesai` : `Tandai Bab ${n} selesai`; b.setAttribute('aria-pressed', d); };
