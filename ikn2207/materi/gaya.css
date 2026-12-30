@@ -1936,8 +1936,8 @@ footer p.mto{font-size:clamp(27px,8.200vw,34px)}
 
 #smd{grid-template-columns:repeat(5,1fr)!important;grid-auto-flow:row}#sisi .fbs{overflow:hidden}#sisi .fbs img{width:78%;height:auto;max-height:70%;object-fit:contain;left:50%;top:50%;translate:-50% -50%;position:absolute;inset:auto;left:52%;top:52%}
 .gpl{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;margin:16px 0;padding:8px 14px 8px 8px;text-align:left;border-radius:16px;height:auto;min-height:62px}.gpl img{width:46px;height:46px;border-radius:13px;object-fit:cover;display:block}.gpl small,.gpl b{display:block;line-height:1.3}.gpl small{color:var(--mut);font-size:13px;font-weight:400}.gpl u{text-decoration:none;color:var(--acc);font-weight:700}
-#panggung .pg{border-radius:0;padding:14px 10px 0}#panggung .pg>img{height:96%;width:auto;max-width:94%;max-height:none;object-fit:contain;position:absolute;bottom:0;left:50%;translate:-50% 0}#panggung .hs button{width:auto;min-width:0;height:44px;padding:0 18px;background:#ffffff1f;color:#fff}#panggung .hs button span{position:static;opacity:1;max-width:none;width:auto;font-size:15px;display:inline;color:#fff}
-#pguru .gdf{grid-template-columns:repeat(13,minmax(0,1fr))}@media(max-width:760px){#pguru .gdf{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#pguru .gdf b{font-size:10.5px;letter-spacing:-.2px}}
+#panggung .pg{border-radius:0;padding:14px 10px 0}#panggung .pg>img{height:96%;width:auto;max-width:94%;max-height:none;object-fit:contain;position:absolute;bottom:0;left:50%;translate:-50% 0}#panggung .hs span{margin-left:9px}#panggung .hs img{height:48px;object-fit:cover}#panggung .hs .belum img{filter:grayscale(1) brightness(.95)}
+#pguru .gdf{grid-template-columns:repeat(13,minmax(0,1fr))}@media(max-width:760px){#pguru .gdf{grid-template:auto auto/none;grid-auto-flow:column;grid-auto-columns:calc((100% - 15px)/6);gap:3px;overflow-x:auto;scrollbar-width:none}}
 .kma{flex-wrap:wrap}.kmj{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .kmf.kosong{height:76px!important;min-height:0!important;aspect-ratio:auto!important;background:linear-gradient(135deg,#04252d,#0b6b78)}
 .anm .agi img{object-position:50% 50%!important;height:100%!important;max-width:none}
@@ -1945,3 +1945,7 @@ footer p.mto{font-size:clamp(27px,8.200vw,34px)}
 #pod #tny{bottom:max(212px,25vh)!important;max-height:52vh;overflow:auto}#pod:has(#tny) .pst{visibility:hidden}
 @media(max-width:760px){#pod:has(#tny) .pdj{visibility:hidden}}
 @media(min-width:900px){#pod #tny{left:50%!important;right:auto!important;margin:0!important;transform:none!important;width:min(460px,42vw)!important;bottom:auto!important;top:200px!important}}
+
+
+
+#panggung .pg{height:clamp(240px,24vw,310px)}

@@ -1622,11 +1622,11 @@ dialog #tny{position:absolute}
 :where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) .gpl u,:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar).gpl u{text-decoration:none;color:var(--acc);font-weight:700}
 :where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .pg{border-radius:0;padding:14px 10px 0}
 :where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .pg>img{height:96%;width:auto;max-width:94%;max-height:none;object-fit:contain;position:absolute;bottom:0;left:50%;translate:-50% 0}
-:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .hs button{width:auto;min-width:0;height:44px;padding:0 18px;background:#ffffff1f;color:#fff}
-:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .hs button span{position:static;opacity:1;max-width:none;width:auto;font-size:15px;display:inline;color:#fff}
+:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .hs span{margin-left:9px}
+:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .hs img{height:48px;object-fit:cover}
+:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .hs .belum img{filter:grayscale(1) brightness(.95)}
 #pguru .gdf{grid-template-columns:repeat(13,minmax(0,1fr))}
-@media(max-width:760px){#pguru .gdf{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-#pguru .gdf b{font-size:10.5px;letter-spacing:-.2px}}
+@media(max-width:760px){#pguru .gdf{grid-template:auto auto/none;grid-auto-flow:column;grid-auto-columns:calc((100% - 15px)/6);gap:3px;overflow-x:auto;scrollbar-width:none}}
 :where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) .kma,:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar).kma{flex-wrap:wrap}
 :where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) .kmj,:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar).kmj{max-width:100%;overflow-x:auto;scrollbar-width:none}
 :where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) .kmf.kosong,:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar).kmf.kosong{height:76px!important;min-height:0!important;aspect-ratio:auto!important;background:linear-gradient(135deg,#04252d,#0b6b78)}
@@ -1636,6 +1636,7 @@ dialog #tny{position:absolute}
 #pod:has(#tny) .pst{visibility:hidden}
 @media(max-width:760px){#pod:has(#tny) .pdj{visibility:hidden}}
 @media(min-width:900px){#pod #tny{left:50%!important;right:auto!important;margin:0!important;transform:none!important;width:min(460px,42vw)!important;bottom:auto!important;top:200px!important}}
+:where(#sisi,#tirai,#kpl,#pod,#podk,#baca,#pguru,#psaya,#pser,#pkej,#rehat,#ptes,#itp,#tny,#kabar) #panggung .pg{height:clamp(240px,24vw,310px)}
 #kpl .kbl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;flex:none}#kpl .kbl svg{width:20px;height:20px;flex:none}#kpl .kbl:hover{background:var(--soft)}
 @media(max-width:760px){#kpl .kbl{width:44px;padding:0;justify-content:center}#kpl .kbl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(min-width:1100px){body.bermenu{--sisi:342px;padding-left:calc(var(--sisi) + 12px)!important;transition:padding-left .34s cubic-bezier(.2,.85,.3,1)}body.bermenu.sempit{--sisi:72px}:where(#sisi,#kpl,#baca){--sisi:inherit}}

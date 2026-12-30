@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../beranda/gaya.css">
+<style>
+.pgr,.pgr:hover:not(:disabled){display:flex;align-items:center;gap:14px;width:auto;margin-top:26px;padding:8px 18px 8px 8px;border-radius:18px;background:#ffffff17;border:0;color:#fff;text-align:start;min-height:68px;font:16px/1.4 Arimo,Arial,sans-serif;box-shadow:none}
+.pgr:hover:not(:disabled){background:#ffffff26}.pgr img{width:52px;height:52px;border-radius:14px;flex:none}.pgr small{display:block;color:#c4dde0;font-size:14px;line-height:1.3}.pgr b{font-weight:600;font-size:17px}.pgr u{margin-left:10px;color:#c8f560;text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:760px){.pgr,.pgr:hover:not(:disabled){width:100%;margin-top:16px}.pgr u{margin-left:auto}}
+</style>
 </head>
 <body class="dirak sampul-buku">
 <main><section id="s-rak" class="on"><div id="rak"></div></section></main>
@@ -40,6 +45,19 @@ $('.akf').onsubmit = e => {
   D.close();
 };
 Sampul.pasang('IKN2207', { sah, masuk, tujuan: 'materi.html' });
+// Pilih guru di bawah tombol Buka buku, letaknya sama dengan buku Pakan Alami. Jendelanya baru dimuat saat dibuka.
+const P = document.createElement('button'); P.className = 'pgr'; P.type = 'button';
+P.innerHTML = '<img src="materi/guru/w-varuna.webp" alt=""><span><small></small><b>Varuna</b></span><u>Pilih guru</u>';
+const segar = () => { let m; try { m = localStorage.getItem('pb-sapa') === '0'; } catch {} P.querySelector('small').textContent = m ? 'Tanpa suara' : 'Gurumu'; }; segar();
+$('.rbt .row').after(P);
+let muat;
+P.onclick = async () => {
+  P.disabled = true;
+  try {
+    await (muat ??= Promise.all([['link', { rel: 'stylesheet', href: 'materi/menu.css' }], ['script', { src: 'materi/menu.js' }]].map(([t, a]) => new Promise((ok, gagal) => { const e = Object.assign(document.createElement(t), a); e.onload = ok; e.onerror = gagal; document.head.append(e); }))));
+    Menu.guru(); document.getElementById('pguru').addEventListener('close', () => setTimeout(segar), { once: true });
+  } catch (e) { console.error(e); muat = null; P.querySelector('u').textContent = 'Coba lagi'; } finally { P.disabled = false; }
+};
 </script>
 </body>
 </html>
