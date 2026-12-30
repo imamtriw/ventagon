@@ -18,7 +18,7 @@ const Sisi = (() => {
     if (b.t) { const [h, ...r] = b.t; return `<figure class="mtb"><div class="gulir" tabindex="0" role="region" aria-label="Tabel ${h[0]}"><table class="kv tb"><tr>${h.map(x => `<th>${isi(x)}</th>`).join('')}</tr>${r.map(q => `<tr>${q.map(x => `<td>${isi(x)}</td>`).join('')}</tr>`).join('')}</table></div>${b.k || b.r ? `<figcaption>${isi(b.k || '')}${b.r ? ` Sumber${cite(b.r)}` : ''}</figcaption>` : ''}</figure>`; }
     if (b.n) return `<div class="mis"><b>${b.n[0]}</b><p>${isi(b.n[1])}</p></div>`;
     if (b.c) return `<div class="mhi"><b>${b.c[0]}</b><ol>${b.c[1].map(x => `<li>${isi(x)}</li>`).join('')}</ol></div>`;
-    if (b.a) { const a = alat('lab-' + b.a[1]); return `<button class="mkg" data-go="lab-${b.a[1]}"><img src="${Plus.ik(a[3])}" alt=""><span><small>Simulasi</small><b>${b.a[0]}</b></span>${G('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button>`; }
+    if (b.a) { const a = alat('lab-' + b.a[1].split('@')[0]); return `<button class="mkg" data-go="lab-${b.a[1]}"><img src="${Plus.ik(a[3])}" alt=""><span><small>Simulasi</small><b>${b.a[0]}</b></span>${G('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button>`; }
     return '';
   };
   const daftarSub = l => `<ol class="tjl" aria-label="Sub-CPMK">${l.map(z => `<li><b>Sub-CPMK ${z}</b><span>${SUB[z]}</span></li>`).join('')}</ol>`;
@@ -109,7 +109,7 @@ document.addEventListener('close', e => { if (e.target.id === 'pguru' && page ==
 /* ---------- Berpindah halaman ---------- */
 let page = '';
 function go(h, push = true) {
-  const lb = /^lab-(\w+)$/.exec(h || ''); if (lb) { Baca.tutup(); location.href = alamat(h); return; }
+  const lb = /^lab-(\w+)(@[\w-]+)?$/.exec(h || ''); if (lb) { Baca.tutup(); location.href = alamat(h); return; }
   const bb = /^bab-(\d+)(?:-(\d+))?$/.exec(h || ''), uj = /^ujian-(uts|uas)$/.exec(h || ''), p = bb ? 'bab' : uj ? 'ujian' : ['kartu', 'glosarium', 'pustaka'].includes(h) ? h : 'peta'; if (p === 'peta') h = 'peta';
   if (push && location.hash !== '#' + h) { try { history.pushState(null, '', '#' + h); } catch {} } const was = page; page = p; Baca.pindah(p, bb ? +bb[1] : 0);
   $n('main>section').forEach(s => s.classList.toggle('on', s.id === 's-' + p)); if (was !== p || p === 'bab') scrollTo(0, 0); document.documentElement.style.overflow = '';

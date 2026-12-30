@@ -293,6 +293,7 @@ sup{line-height:0}
 #jp li button{width:100%;text-align:start;margin-bottom:7px;border-left:5px solid var(--c);padding:7px 13px;font-size:15px;border-radius:12px;min-height:40px}
 #jp li i{color:var(--mut)}
 #jp li.on button{background:#fff}
+canvas.mulut{display:block;width:100%;height:clamp(270px,36vw,420px);border-radius:14px;background:linear-gradient(#d9edf8,#eef7fb)}
 .mangsa{display:grid;gap:7px;max-height:330px;overflow:auto;padding:3px}
 .mangsa button{display:flex;align-items:center;gap:11px;text-align:start;padding:6px 11px}
 .mangsa img{width:44px;height:38px;object-fit:contain}
@@ -723,6 +724,7 @@ figcaption{font-size:14px;color:var(--mut);line-height:1.45;margin-top:5px}
 #kmr{display:block;width:100%;height:clamp(320px,50vh,480px);border-radius:var(--r1);border:1px solid var(--line);touch-action:none;cursor:grab}
 #kmr:active{cursor:grabbing}
 #kmn{position:absolute;right:10px;top:10px;width:68px;height:32px;border-radius:5px;border:1px solid #9fbac5;background:#fff;pointer-events:none;transition:opacity .25s}
+canvas.mulut{height:clamp(270px,32vw,400px);border-radius:var(--r1);background:linear-gradient(#dcedf3,#f0f7f9)}
 .mangsa [aria-pressed=true]{outline:0;border-color:var(--acc);background:var(--soft)}
 .butir,.saran{gap:6px}
 .laut{height:clamp(180px,24vw,300px)}
