@@ -829,7 +829,7 @@ const Sertif = (() => {
   // Data contoh untuk pratinjau; lembarnya selalu bertanda CONTOH.
   function contoh() {
     const kini = Date.now(), harian = {}; for (let i = 112; i >= 0; i--) { const w = new Date(kini - i * 864e5 + 252e5), h = w.getUTCDay(), a = (i * 37 + 11) % 17; if (a < [5, 11, 12, 9, 12, 5, 7][h]) harian[w.toISOString().slice(0, 10)] = 14 + (i * 53) % 41 + (i > 50 && i < 60 ? 22 : 0); }
-    return { nomor: '001/IKN2207-PB/CONTOH', waktu: kini, capaian: [[92, 104], [90, 88], [91, 80], [92.5, 0]].map(([a, h]) => ({ rata: a, selesai: kini - h * 864e5 })), tuntas: MODUL.map((_, i) => kini - [104, 97, 88, 80, 66, 52, 44, 28, 8, 0][i] * 864e5), menit: Object.fromEntries(MODUL.map((_, i) => [i + 1, 96 + (i * 47) % 101])), harian, jam: { 5: 60, 6: 90, 9: 45, 10: 70, 13: 210, 16: 320, 18: 240, 19: 610, 20: 540, 21: 210 }, awal: 78.6, rata: 91.4, coba: 19, juara: [{ sesi: 'UTS', ke: 1 }], dari: 3 };
+    return { nomor: '001/IKN2207-PB/CONTOH', waktu: kini, capaian: [[92, 88], [90, 52], [91, 28], [92.5, 0]].map(([a, h]) => ({ rata: a, selesai: kini - h * 864e5 })), tuntas: MODUL.map((_, i) => kini - [104, 97, 88, 80, 66, 52, 44, 28, 8, 0][i] * 864e5), menit: Object.fromEntries(MODUL.map((_, i) => [i + 1, 96 + (i * 47) % 101])), harian, jam: { 5: 60, 6: 90, 9: 45, 10: 70, 13: 210, 16: 320, 18: 240, 19: 610, 20: 540, 21: 210 }, awal: 78.6, rata: 91.4, coba: 19, juara: [{ sesi: 'UTS', ke: 1 }], dari: 3 };
   }
   // PDF A4 mendatar, tiap halaman satu gambar JPEG.
   async function pdf(d) {
