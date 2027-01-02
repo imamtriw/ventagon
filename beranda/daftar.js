@@ -4,7 +4,7 @@ const RAK = [
   { kode: 'IKN2101', judul: 'Akuakultur Umum', warna: '#1789a0' },
   { kode: 'IKN2102', judul: 'Biologi Ikan dan Avertebrata Air', warna: '#148068' },
   { kode: 'IKN2205', judul: 'Operasional dan Perawatan Sarpras Akuakultur', warna: '#0c5468' },
-  { kode: 'IKN2207', judul: 'Teknik Produksi dan Pengelolaan Pakan', warna: '#3c8442', hero: 'varuna', siap: 1, alamat: 'ikn2207/?buka', ket: 'Baca dan dengarkan 14 bab, jelajahi pabrik pakan 3D, lalu susun formula dan uji mutu pakannya.' },
+  { kode: 'IKN2207', judul: 'Teknik Produksi dan Pengelolaan Pakan', warna: '#3c8442', hero: 'varuna', siap: 1, alamat: 'ikn2207/?buka', ket: 'Baca dan dengarkan 10 bab, jelajahi pabrik pakan 3D, lalu susun formula dan uji mutu pakannya.' },
   { kode: 'IKN2208', judul: 'Teknik Produksi Larva dan Benih', warna: '#0f7488' },
   { kode: 'IKN2211', judul: 'Teknik Produksi dan Rekayasa Pakan Alami', warna: '#0b6a78', hero: 'cyst', siap: 1, alamat: 'ikn2211/?buka', ket: 'Kenali pakan hidup larva, kulturkan dari satu tabung sampai bak massal, lalu tingkatkan gizinya.' },
   { kode: 'IKN2212', judul: 'Kecerdasan Buatan untuk Akuakultur', warna: '#0e4f7c' },
