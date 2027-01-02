@@ -18,6 +18,7 @@ const Sisi = (() => {
     if (b.t) { const [h, ...r] = b.t; return `<figure class="mtb"><div class="gulir" tabindex="0" role="region" aria-label="Tabel ${h[0]}"><table class="kv tb"><tr>${h.map(x => `<th>${isi(x)}</th>`).join('')}</tr>${r.map(q => `<tr>${q.map(x => `<td>${isi(x)}</td>`).join('')}</tr>`).join('')}</table></div>${b.k || b.r ? `<figcaption>${isi(b.k || '')}${b.r ? ` Sumber${cite(b.r)}` : ''}</figcaption>` : ''}</figure>`; }
     if (b.n) return `<div class="mis"><b>${b.n[0]}</b><p>${isi(b.n[1])}</p></div>`;
     if (b.c) return `<div class="mhi"><b>${b.c[0]}</b><ol>${b.c[1].map(x => `<li>${isi(x)}</li>`).join('')}</ol></div>`;
+    if (b.d) return `<details class="pdl"><summary>${b.d[0]}</summary>${b.d[1].map(blok).join('')}</details>`;
     if (b.a) { const a = alat('lab-' + b.a[1].split('@')[0]); return `<button class="mkg" data-go="lab-${b.a[1]}"><img src="${Plus.ik(a[3])}" alt=""><span><small>Simulasi</small><b>${b.a[0]}</b></span>${G('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button>`; }
     return '';
   };

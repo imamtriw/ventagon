@@ -495,7 +495,7 @@ const Pod = (() => {
   const ada = b => !!(VO[Guru.pita(Baca.jenis, b) + b] || []).length, judul = b => `Bab ${b}. ${MODUL[b - 1][2]}`, W = () => VO[Guru.pita(guru, n) + n] || [];
   // Blok bacaan pertama tiap bagian; urutannya sama dengan daftar bacaan di pembaca suara.
   const awal = b => MATERI[b].s.map((s, j) => (BEAT[b] || []).findIndex(x => x[0] === j + 1));
-  const posisi = () => { const w = W(); let i = 0; while (i < w.length - 1 && w[i + 1] <= A.currentTime + .05) i++; return i; }, bagian = () => { const i = posisi(), a = awal(n), akhir = BEAT[n].findIndex(x => x[0] === 99); return i >= akhir ? a.length : a.findLastIndex(x => x <= i); };
+  const posisi = () => { const w = W(); let i = 0; while (i < w.length - 1 && w[i + 1] <= A.currentTime + .05) i++; return i; }, bagian = () => { const i = posisi(), a = awal(n), akhir = BEAT[n].findIndex(x => x[0] === 99); return i >= akhir ? a.length : a.findLastIndex(x => x >= 0 && x <= i); };
   const PIRING = '<div class="pir"><div class="pdk"><img alt=""></div><i class="kil"></i></div>';
 
   function rangka() {
@@ -540,7 +540,7 @@ const Pod = (() => {
   function putar(b, i, t) { if (!ada(b)) return; muat(b, i, t); main(); }
   const geser = d => { let b = n + d; while (b > 0 && b <= MODUL.length && !ada(b)) b += d; if (b > 0 && b <= MODUL.length) putar(b); };
   function daftar() {
-    const s = awal(n), w = W(); $('.pbg', D).innerHTML = MATERI[n].s.map((x, j) => `<li><button data-ps="${s[j]}"><small>${jam(w[s[j]] || 0)}</small><span>${x[0]}</span></button></li>`).join('') + (w.length ? `<li><button data-ps="${BEAT[n].findIndex(x => x[0] === 99)}"><small>${jam(w[BEAT[n].findIndex(x => x[0] === 99)] || 0)}</small><span>Penutup</span></button></li>` : '');
+    const s = awal(n), w = W(); $('.pbg', D).innerHTML = MATERI[n].s.map((x, j) => s[j] < 0 ? `<li><button disabled><small>${n}.${j + 1}</small><span>${x[0]}<em>Belum bersuara</em></span></button></li>` : `<li><button data-ps="${s[j]}"><small>${jam(w[s[j]] || 0)}</small><span>${x[0]}</span></button></li>`).join('') + (w.length ? `<li><button data-ps="${BEAT[n].findIndex(x => x[0] === 99)}"><small>${jam(w[BEAT[n].findIndex(x => x[0] === 99)] || 0)}</small><span>Penutup</span></button></li>` : '');
     $('.pdf', D).innerHTML = MODUL.map(m => `<li><button data-pb="${m[0]}" ${ada(m[0]) ? '' : 'disabled'} ${m[0] === n ? 'aria-current="true"' : ''}><small>${m[0]}</small><span>${m[2]}${ada(m[0]) ? '' : '<em>Suara menyusul</em>'}</span></button></li>`).join('');
   }
   // Judul, gambar, dan tombol di layar kunci serta notifikasi HP.
